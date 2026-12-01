@@ -1,0 +1,128 @@
+[
+  {
+    "id": "import-1796096317637-0-dxjc",
+    "level": "Professional",
+    "subject": "english",
+    "q": "Choose the grammatically correct sentence.",
+    "a": [
+      "She don't like coffee.",
+      "She doesn't like coffee.",
+      "She doesn't likes coffee.",
+      "She not like coffee."
+    ],
+    "correct": 1,
+    "explanation": "Use doesn't with the base form of the verb."
+  },
+  {
+    "id": "import-1796096317637-1-nvk1",
+    "level": "Professional",
+    "subject": "english",
+    "q": "What is the synonym of ABUNDANT?",
+    "a": [
+      "Scarce",
+      "Limited",
+      "Plentiful",
+      "Empty"
+    ],
+    "correct": 2,
+    "explanation": "Abundant means existing in large quantities."
+  },
+  {
+    "id": "import-1796096317637-2-dbcw",
+    "level": "Professional",
+    "subject": "math",
+    "q": "What is 25% of 800?",
+    "a": [
+      "100",
+      "150",
+      "200",
+      "250"
+    ],
+    "correct": 2,
+    "explanation": "800 multiplied by 0.25 equals 200."
+  },
+  {
+    "id": "import-1796096317637-3-0bv0",
+    "level": "Professional",
+    "subject": "math",
+    "q": "A worker earns ₱500 per day. How much will the worker earn in 12 days?",
+    "a": [
+      "₱5,000",
+      "₱5,500",
+      "₱6,000",
+      "₱6,500"
+    ],
+    "correct": 2,
+    "explanation": "₱500 multiplied by 12 equals ₱6,000."
+  },
+  {
+    "id": "import-1796096317637-4-kqo8",
+    "level": "Professional",
+    "subject": "logic",
+    "q": "Find the next number: 2, 4, 8, 16, __.",
+    "a": [
+      "20",
+      "24",
+      "30",
+      "32"
+    ],
+    "correct": 3,
+    "explanation": "Each number is multiplied by 2."
+  },
+  {
+    "id": "import-1796096317637-5-zq0r",
+    "level": "Professional",
+    "subject": "logic",
+    "q": "Which does not belong to the group?",
+    "a": [
+      "Apple",
+      "Mango",
+      "Banana",
+      "Carrot"
+    ],
+    "correct": 3,
+    "explanation": "Carrot is a vegetable; the others are fruits."
+  },
+  {
+    "id": "import-1796096317637-6-wn6g",
+    "level": "Professional",
+    "subject": "general",
+    "q": "What is the supreme law of the Philippines?",
+    "a": [
+      "Civil Code",
+      "1987 Constitution",
+      "Labor Code",
+      "Penal Code"
+    ],
+    "correct": 1,
+    "explanation": "The 1987 Philippine Constitution is the supreme law."
+  },
+  {
+    "id": "import-1796096317637-7-4ax2",
+    "level": "Professional",
+    "subject": "general",
+    "q": "How many branches of government does the Philippines have?",
+    "a": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "correct": 1,
+    "explanation": "The three branches are Executive, Legislative and Judicial."
+  },
+  {
+    "id": "import-1796096317637-8-kxxk",
+    "level": "Professional",
+    "subject": "english",
+    "q": "What law is known as the Ecological Solid Waste Management Act of 2000?",
+    "a": [
+      "Republic Act No. 9003.",
+      "Republic Act No. 9001",
+      "Republic Act No. 3009",
+      "Republic Act No. 1900"
+    ],
+    "correct": 0,
+    "explanation": "No Explanation"
+  }
+]
