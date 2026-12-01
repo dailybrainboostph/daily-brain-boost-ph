@@ -149,99 +149,111 @@ footer {
 </footer>
 
 <script>
-const questions = [
-{
-subject:"english",
-q:"Choose the grammatically correct sentence.",
-a:["She don't like coffee.","She doesn't like coffee.","She doesn't likes coffee.","She not like coffee."],
-correct:1,
-explanation:"Use 'doesn't' with the base form of the verb. The correct sentence is 'She doesn't like coffee.'"
-},
-{
-subject:"english",
-q:"What is the synonym of ABUNDANT?",
-a:["Scarce","Limited","Plentiful","Empty"],
-correct:2,
-explanation:"Abundant means existing in large quantities. Plentiful is its synonym."
-},
-{
-subject:"math",
-q:"What is 25% of 800?",
-a:["100","150","200","250"],
-correct:2,
-explanation:"25% = 0.25. Multiply 800 × 0.25 = 200."
-},
-{
-subject:"math",
-q:"A worker earns ₱500 per day. How much will the worker earn in 12 days?",
-a:["₱5,000","₱5,500","₱6,000","₱6,500"],
-correct:2,
-explanation:"Multiply ₱500 by 12 days. The answer is ₱6,000."
-},
-{
-subject:"logic",
-q:"Find the next number: 2, 4, 8, 16, __.",
-a:["20","24","30","32"],
-correct:3,
-explanation:"Each number is multiplied by 2. Therefore, 16 × 2 = 32."
-},
-{
-subject:"logic",
-q:"Which does not belong to the group?",
-a:["Apple","Mango","Banana","Carrot"],
-correct:3,
-explanation:"Carrot is a vegetable, while the other choices are fruits."
-},
-{
-subject:"general",
-q:"What is the supreme law of the Philippines?",
-a:["Civil Code","1987 Constitution","Labor Code","Penal Code"],
-correct:1,
-explanation:"The 1987 Philippine Constitution is the supreme law of the country."
-},
-{
-subject:"general",
-q:"How many branches of government does the Philippines have?",
-a:["Two","Three","Four","Five"],
-correct:1,
-explanation:"The three branches are Executive, Legislative, and Judicial."
-}
-];
+let questions = [];
 
 let quizQuestions = [];
 let current = 0;
 let points = 0;
 let answered = false;
 
-function startQuiz() {
+// Load questions from the GitHub questions.json file
+async function loadQuestions() {
+  try {
+    const response = await fetch("./questions.json?v=" + Date.now());
+
+    if (!response.ok) {
+      throw new Error("Could not load questions.json");
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error("Invalid question file format");
+    }
+
+    questions = data.filter(q =>
+      q &&
+      typeof q.level === "string" &&
+      typeof q.subject === "string" &&
+      typeof q.q === "string" &&
+      Array.isArray(q.a) &&
+      q.a.length >= 2 &&
+      Number.isInteger(q.correct) &&
+      q.correct >= 0 &&
+      q.correct < q.a.length
+    );
+
+    if (questions.length === 0) {
+      throw new Error("No valid questions found");
+    }
+
+    return true;
+
+  } catch (error) {
+    console.error(error);
+    return false;
+  }
+}
+
+async function startQuiz() {
   const subject = document.getElementById("subject").value;
   const level = document.getElementById("level").value;
+  const startButton = document.querySelector("#home button");
+
+  startButton.disabled = true;
+  startButton.textContent = "LOADING QUESTIONS...";
+
+  const loaded = await loadQuestions();
+
+  startButton.disabled = false;
+  startButton.textContent = "START REVIEWING";
+
+  if (!loaded) {
+    alert("Unable to load questions. Please check your internet connection or questions.json file.");
+    return;
+  }
 
   quizQuestions = questions.filter(q =>
-    subject === "all" || q.subject === subject
+    q.level.toLowerCase() === level.toLowerCase() &&
+    (subject === "all" || q.subject.toLowerCase() === subject)
   );
 
+  if (quizQuestions.length === 0) {
+    alert("No questions available for " + level +
+      " - " + (subject === "all" ? "All Subjects" : subject) +
+      ". Please add questions in the Admin Dashboard and upload the updated questions.json file.");
+    return;
+  }
+
   quizQuestions.sort(() => Math.random() - 0.5);
+
   current = 0;
   points = 0;
 
   document.getElementById("home").classList.add("hidden");
   document.getElementById("result").classList.add("hidden");
   document.getElementById("quiz").classList.remove("hidden");
-  document.getElementById("examLabel").textContent = level + " CSE Reviewer";
+
+  document.getElementById("examLabel").textContent =
+    level + " CSE Reviewer";
 
   showQuestion();
 }
 
 function showQuestion() {
   answered = false;
+
   const q = quizQuestions[current];
 
   document.getElementById("questionNumber").textContent =
     "Question " + (current + 1) + " of " + quizQuestions.length;
-  document.getElementById("score").textContent = "Score: " + points;
+
+  document.getElementById("score").textContent =
+    "Score: " + points;
+
   document.getElementById("bar").style.width =
     (current / quizQuestions.length * 100) + "%";
+
   document.getElementById("question").textContent = q.q;
 
   const options = document.getElementById("options");
@@ -249,9 +261,13 @@ function showQuestion() {
 
   q.a.forEach((answer, index) => {
     const button = document.createElement("button");
+
     button.className = "option";
-    button.textContent = String.fromCharCode(65 + index) + ". " + answer;
+    button.textContent =
+      String.fromCharCode(65 + index) + ". " + answer;
+
     button.onclick = () => checkAnswer(index);
+
     options.appendChild(button);
   });
 
@@ -261,6 +277,7 @@ function showQuestion() {
 
 function checkAnswer(selected) {
   if (answered) return;
+
   answered = true;
 
   const q = quizQuestions[current];
@@ -269,30 +286,63 @@ function checkAnswer(selected) {
 
   buttons.forEach((button, index) => {
     button.disabled = true;
-    if (index === q.correct) button.classList.add("correct");
-    if (index === selected && selected !== q.correct)
+
+    if (index === q.correct) {
+      button.classList.add("correct");
+    }
+
+    if (index === selected && selected !== q.correct) {
       button.classList.add("wrong");
+    }
   });
+
+  feedback.replaceChildren();
+
+  const heading = document.createElement("strong");
 
   if (selected === q.correct) {
     points++;
+
     feedback.style.background = "#d9f7e5";
-    feedback.innerHTML = "<strong>✓ Correct!</strong><br>" + q.explanation;
+    heading.textContent = "✓ Correct!";
   } else {
     feedback.style.background = "#ffe2e2";
-    feedback.innerHTML = "<strong>✗ Incorrect!</strong><br>Correct answer: " +
-      q.a[q.correct] + "<br>" + q.explanation;
+    heading.textContent = "✗ Incorrect!";
+
+    const answerText = document.createElement("div");
+    answerText.textContent = "Correct answer: " + q.a[q.correct];
+
+    feedback.appendChild(heading);
+    feedback.appendChild(document.createElement("br"));
+    feedback.appendChild(answerText);
   }
 
-  document.getElementById("score").textContent = "Score: " + points;
+  const explanation = document.createElement("div");
+  explanation.textContent = q.explanation || "No explanation available.";
+
+  if (selected === q.correct) {
+    feedback.appendChild(heading);
+  }
+
+  feedback.appendChild(document.createElement("br"));
+  feedback.appendChild(explanation);
+
+  document.getElementById("score").textContent =
+    "Score: " + points;
+
   feedback.classList.remove("hidden");
+
   document.getElementById("next").classList.remove("hidden");
+
   document.getElementById("next").textContent =
-    current === quizQuestions.length - 1 ? "SEE MY RESULT" : "NEXT QUESTION →";
+    current === quizQuestions.length - 1
+      ? "SEE MY RESULT"
+      : "NEXT QUESTION →";
 }
 
 function nextQuestion() {
   current++;
+
   if (current < quizQuestions.length) {
     showQuestion();
   } else {
@@ -304,14 +354,19 @@ function showResult() {
   document.getElementById("quiz").classList.add("hidden");
   document.getElementById("result").classList.remove("hidden");
 
-  const percent = Math.round(points / quizQuestions.length * 100);
+  const percent = Math.round(
+    points / quizQuestions.length * 100
+  );
+
   document.getElementById("finalScore").textContent =
     points + " / " + quizQuestions.length + " (" + percent + "%)";
 
   document.getElementById("remark").textContent =
-    percent >= 80 ? "Excellent work! Keep up the great job!" :
-    percent >= 50 ? "Good effort! Keep practicing!" :
-    "Don't give up! Review your mistakes and try again.";
+    percent >= 80
+      ? "Excellent work! Keep up the great job!"
+      : percent >= 50
+        ? "Good effort! Keep practicing!"
+        : "Don't give up! Review your mistakes and try again.";
 }
 
 function goHome() {
@@ -319,5 +374,7 @@ function goHome() {
   document.getElementById("home").classList.remove("hidden");
 }
 </script>
+
+
 </body>
 </html>
