@@ -1,1 +1,323 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Brain Boost PH</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f2f6fc;
+  color:#172b4d;
+}
+header {
+  background:linear-gradient(135deg,#123d78,#2878d0);
+  color:white;
+  padding:28px 18px;
+  text-align:center;
+}
+header h1 { margin:0 0 8px; font-size:25px; }
+header p { margin:0; font-size:13px; }
+main { max-width:650px; margin:auto; padding:18px; }
+.card {
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:16px;
+  box-shadow:0 3px 12px #142b4910;
+}
+h2 { margin-top:0; font-size:20px; }
+select,button {
+  width:100%;
+  padding:13px;
+  border-radius:9px;
+  font-size:15px;
+}
+select {
+  border:1px solid #ccd6e5;
+  background:white;
+  margin:8px 0 14px;
+}
+button {
+  border:0;
+  background:#216bc1;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:9px;
+}
+button:disabled { opacity:.5; }
+.option {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#f3f6fb;
+  color:#172b4d;
+  border:1px solid #dce4ef;
+  margin:9px 0;
+  font-weight:normal;
+}
+.option.selected { border:2px solid #2878d0; }
+.option.correct { background:#d9f7e5; border-color:#1b9a55; }
+.option.wrong { background:#ffe2e2; border-color:#dc4545; }
+#feedback {
+  padding:13px;
+  border-radius:9px;
+  margin-top:12px;
+  line-height:1.5;
+}
+.hidden { display:none; }
+.small { color:#64748b; font-size:13px; }
+.progress {
+  height:9px;
+  background:#e4eaf2;
+  border-radius:10px;
+  overflow:hidden;
+  margin:12px 0;
+}
+#bar {
+  height:100%;
+  width:0%;
+  background:#2878d0;
+}
+footer {
+  text-align:center;
+  color:#718096;
+  font-size:12px;
+  padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧠 DAILY BRAIN BOOST PH</h1>
+  <p>Train Your Mind. Boost Your Knowledge. Pass Your Exam!</p>
+</header>
+
+<main>
+  <section class="card" id="home">
+    <h2>Welcome, Future Civil Servant!</h2>
+    <p>Choose your examination and start practicing today.</p>
+
+    <label>Examination Level</label>
+    <select id="level">
+      <option>Professional</option>
+      <option>Subprofessional</option>
+    </select>
+
+    <label>Choose a Subject</label>
+    <select id="subject">
+      <option value="all">All Subjects</option>
+      <option value="english">English</option>
+      <option value="math">Numerical Ability</option>
+      <option value="logic">Analytical Ability</option>
+      <option value="general">General Information</option>
+    </select>
+
+    <button onclick="startQuiz()">START REVIEWING</button>
+  </section>
+
+  <section class="card hidden" id="quiz">
+    <p class="small" id="examLabel"></p>
+    <div style="display:flex;justify-content:space-between">
+      <strong id="questionNumber"></strong>
+      <strong id="score">Score: 0</strong>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <div id="feedback" class="hidden"></div>
+    <button id="next" class="hidden" onclick="nextQuestion()">NEXT QUESTION →</button>
+  </section>
+
+  <section class="card hidden" id="result">
+    <h2>🎉 Quiz Completed!</h2>
+    <h1 id="finalScore"></h1>
+    <p id="remark"></p>
+    <button onclick="startQuiz()">TRY AGAIN</button>
+    <button onclick="goHome()" style="background:#64748b">BACK TO HOME</button>
+  </section>
+</main>
+
+<footer>
+  © 2026 Daily Brain Boost PH | Learn Something Every Day
+</footer>
+
+<script>
+const questions = [
+{
+subject:"english",
+q:"Choose the grammatically correct sentence.",
+a:["She don't like coffee.","She doesn't like coffee.","She doesn't likes coffee.","She not like coffee."],
+correct:1,
+explanation:"Use 'doesn't' with the base form of the verb. The correct sentence is 'She doesn't like coffee.'"
+},
+{
+subject:"english",
+q:"What is the synonym of ABUNDANT?",
+a:["Scarce","Limited","Plentiful","Empty"],
+correct:2,
+explanation:"Abundant means existing in large quantities. Plentiful is its synonym."
+},
+{
+subject:"math",
+q:"What is 25% of 800?",
+a:["100","150","200","250"],
+correct:2,
+explanation:"25% = 0.25. Multiply 800 × 0.25 = 200."
+},
+{
+subject:"math",
+q:"A worker earns ₱500 per day. How much will the worker earn in 12 days?",
+a:["₱5,000","₱5,500","₱6,000","₱6,500"],
+correct:2,
+explanation:"Multiply ₱500 by 12 days. The answer is ₱6,000."
+},
+{
+subject:"logic",
+q:"Find the next number: 2, 4, 8, 16, __.",
+a:["20","24","30","32"],
+correct:3,
+explanation:"Each number is multiplied by 2. Therefore, 16 × 2 = 32."
+},
+{
+subject:"logic",
+q:"Which does not belong to the group?",
+a:["Apple","Mango","Banana","Carrot"],
+correct:3,
+explanation:"Carrot is a vegetable, while the other choices are fruits."
+},
+{
+subject:"general",
+q:"What is the supreme law of the Philippines?",
+a:["Civil Code","1987 Constitution","Labor Code","Penal Code"],
+correct:1,
+explanation:"The 1987 Philippine Constitution is the supreme law of the country."
+},
+{
+subject:"general",
+q:"How many branches of government does the Philippines have?",
+a:["Two","Three","Four","Five"],
+correct:1,
+explanation:"The three branches are Executive, Legislative, and Judicial."
+}
+];
+
+let quizQuestions = [];
+let current = 0;
+let points = 0;
+let answered = false;
+
+function startQuiz() {
+  const subject = document.getElementById("subject").value;
+  const level = document.getElementById("level").value;
+
+  quizQuestions = questions.filter(q =>
+    subject === "all" || q.subject === subject
+  );
+
+  quizQuestions.sort(() => Math.random() - 0.5);
+  current = 0;
+  points = 0;
+
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+  document.getElementById("examLabel").textContent = level + " CSE Reviewer";
+
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+  const q = quizQuestions[current];
+
+  document.getElementById("questionNumber").textContent =
+    "Question " + (current + 1) + " of " + quizQuestions.length;
+  document.getElementById("score").textContent = "Score: " + points;
+  document.getElementById("bar").style.width =
+    (current / quizQuestions.length * 100) + "%";
+  document.getElementById("question").textContent = q.q;
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+
+  q.a.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent = String.fromCharCode(65 + index) + ". " + answer;
+    button.onclick = () => checkAnswer(index);
+    options.appendChild(button);
+  });
+
+  document.getElementById("feedback").classList.add("hidden");
+  document.getElementById("next").classList.add("hidden");
+}
+
+function checkAnswer(selected) {
+  if (answered) return;
+  answered = true;
+
+  const q = quizQuestions[current];
+  const buttons = document.querySelectorAll(".option");
+  const feedback = document.getElementById("feedback");
+
+  buttons.forEach((button, index) => {
+    button.disabled = true;
+    if (index === q.correct) button.classList.add("correct");
+    if (index === selected && selected !== q.correct)
+      button.classList.add("wrong");
+  });
+
+  if (selected === q.correct) {
+    points++;
+    feedback.style.background = "#d9f7e5";
+    feedback.innerHTML = "<strong>✓ Correct!</strong><br>" + q.explanation;
+  } else {
+    feedback.style.background = "#ffe2e2";
+    feedback.innerHTML = "<strong>✗ Incorrect!</strong><br>Correct answer: " +
+      q.a[q.correct] + "<br>" + q.explanation;
+  }
+
+  document.getElementById("score").textContent = "Score: " + points;
+  feedback.classList.remove("hidden");
+  document.getElementById("next").classList.remove("hidden");
+  document.getElementById("next").textContent =
+    current === quizQuestions.length - 1 ? "SEE MY RESULT" : "NEXT QUESTION →";
+}
+
+function nextQuestion() {
+  current++;
+  if (current < quizQuestions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+
+  const percent = Math.round(points / quizQuestions.length * 100);
+  document.getElementById("finalScore").textContent =
+    points + " / " + quizQuestions.length + " (" + percent + "%)";
+
+  document.getElementById("remark").textContent =
+    percent >= 80 ? "Excellent work! Keep up the great job!" :
+    percent >= 50 ? "Good effort! Keep practicing!" :
+    "Don't give up! Review your mistakes and try again.";
+}
+
+function goHome() {
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
