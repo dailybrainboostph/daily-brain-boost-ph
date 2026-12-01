@@ -1,1 +1,480 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard | Daily Brain Boost PH</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f1f5fb;color:#172b4d;
+ font-family:Arial,sans-serif
+}
+header{
+ background:linear-gradient(135deg,#123d78,#2878d0);
+ color:white;padding:24px 18px
+}
+header h1{margin:0;font-size:23px}
+header p{margin:8px 0 0;font-size:13px}
+main{max-width:850px;margin:auto;padding:16px}
+.card{
+ background:white;padding:18px;border-radius:13px;
+ margin-bottom:15px;box-shadow:0 3px 12px #142b4910
+}
+h2{font-size:19px;margin:0 0 15px}
+label{
+ display:block;font-size:13px;font-weight:bold;
+ margin:12px 0 6px
+}
+input,select,textarea{
+ width:100%;padding:12px;border:1px solid #cbd5e1;
+ border-radius:8px;font-size:14px;background:white
+}
+textarea{min-height:85px;resize:vertical}
+button{
+ border:0;border-radius:8px;padding:12px;
+ background:#216bc1;color:white;font-weight:bold;
+ cursor:pointer;font-size:14px
+}
+button.secondary{background:#64748b}
+button.danger{background:#dc4545}
+button.green{background:#16834b}
+button.small{padding:8px 11px;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.actions button{flex:1}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:9px;margin-bottom:15px
+}
+.stat{
+ background:#e9f2ff;border-radius:10px;
+ padding:13px;text-align:center
+}
+.stat strong{display:block;font-size:23px;color:#216bc1}
+.stat span{font-size:11px}
+.question{
+ border:1px solid #dce4ef;padding:13px;
+ border-radius:10px;margin:10px 0
+}
+.question p{line-height:1.45}
+.tag{
+ display:inline-block;background:#e6efff;
+ color:#205a9c;padding:5px 8px;
+ border-radius:20px;font-size:11px;margin:3px
+}
+#message{
+ display:none;padding:12px;border-radius:8px;
+ margin-bottom:12px;background:#dcf7e7;color:#17663c
+}
+.hint{font-size:12px;color:#64748b;line-height:1.5}
+footer{text-align:center;padding:22px;color:#718096;font-size:12px}
+@media(max-width:450px){
+ .stats{grid-template-columns:repeat(3,1fr)}
+ .card{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>🧠 DAILY BRAIN BOOST PH</h1>
+ <p>ADMIN DASHBOARD | QUESTION MANAGEMENT</p>
+</header>
+
+<main>
+ <div id="message"></div>
+
+ <section class="stats">
+  <div class="stat"><strong id="total">0</strong><span>Total Questions</span></div>
+  <div class="stat"><strong id="professional">0</strong><span>Professional</span></div>
+  <div class="stat"><strong id="subprofessional">0</strong><span>Subprofessional</span></div>
+ </section>
+
+ <section class="card">
+  <h2>➕ Add / Edit Question</h2>
+
+  <input type="hidden" id="editId">
+
+  <label>Examination Level</label>
+  <select id="level">
+   <option value="Professional">Professional</option>
+   <option value="Subprofessional">Subprofessional</option>
+  </select>
+
+  <label>Subject</label>
+  <select id="subject">
+   <option value="english">English</option>
+   <option value="math">Numerical Ability</option>
+   <option value="logic">Analytical Ability</option>
+   <option value="general">General Information</option>
+  </select>
+
+  <label>Question</label>
+  <textarea id="question" placeholder="Enter your examination question..."></textarea>
+
+  <label>Option A</label>
+  <input id="a" placeholder="Enter option A">
+
+  <label>Option B</label>
+  <input id="b" placeholder="Enter option B">
+
+  <label>Option C</label>
+  <input id="c" placeholder="Enter option C">
+
+  <label>Option D</label>
+  <input id="d" placeholder="Enter option D">
+
+  <label>Correct Answer</label>
+  <select id="correct">
+   <option value="0">A</option>
+   <option value="1">B</option>
+   <option value="2">C</option>
+   <option value="3">D</option>
+  </select>
+
+  <label>Answer Explanation</label>
+  <textarea id="explanation" placeholder="Explain why this answer is correct..."></textarea>
+
+  <div class="actions">
+   <button onclick="saveQuestion()">SAVE QUESTION</button>
+   <button class="secondary" onclick="clearForm()">CLEAR</button>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>📚 Question Bank</h2>
+
+  <label>Filter Examination</label>
+  <select id="filterLevel" onchange="renderQuestions()">
+   <option value="all">All Examinations</option>
+   <option value="Professional">Professional</option>
+   <option value="Subprofessional">Subprofessional</option>
+  </select>
+
+  <label>Filter Subject</label>
+  <select id="filterSubject" onchange="renderQuestions()">
+   <option value="all">All Subjects</option>
+   <option value="english">English</option>
+   <option value="math">Numerical Ability</option>
+   <option value="logic">Analytical Ability</option>
+   <option value="general">General Information</option>
+  </select>
+
+  <input id="search" placeholder="Search questions..." oninput="renderQuestions()">
+
+  <div id="questionList"></div>
+ </section>
+
+ <section class="card">
+  <h2>📥 Bulk Import Questions</h2>
+  <p class="hint">
+   Paste a JSON array of questions below. Each question needs
+   level, subject, q, a, correct and explanation fields.
+   Correct answer uses 0 for A, 1 for B, 2 for C and 3 for D.
+  </p>
+
+  <textarea id="bulk" style="min-height:170px"
+   placeholder='[{"level":"Professional","subject":"english","q":"Sample question?","a":["Option A","Option B","Option C","Option D"],"correct":0,"explanation":"Explanation here."}]'></textarea>
+
+  <div class="actions">
+   <button onclick="importQuestions()">IMPORT QUESTIONS</button>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>📤 Export / Backup</h2>
+  <p class="hint">
+   Export your question bank to JSON. Keep a backup before
+   making major changes.
+  </p>
+  <div class="actions">
+   <button class="green" onclick="exportQuestions()">DOWNLOAD JSON</button>
+   <button class="secondary" onclick="copyQuestions()">COPY JSON</button>
+  </div>
+  <div class="actions">
+   <button class="danger" onclick="deleteAll()">DELETE ALL QUESTIONS</button>
+  </div>
+ </section>
+
+</main>
+
+<footer>
+ © 2026 Daily Brain Boost PH | Admin Workspace
+</footer>
+
+<script>
+const STORAGE_KEY = "dbb_admin_questions_v1";
+
+const starterQuestions = [
+ {
+  id:"seed-1",level:"Professional",subject:"english",
+  q:"Choose the grammatically correct sentence.",
+  a:["She don't like coffee.","She doesn't like coffee.","She doesn't likes coffee.","She not like coffee."],
+  correct:1,
+  explanation:"Use doesn't with the base form of the verb."
+ },
+ {
+  id:"seed-2",level:"Professional",subject:"english",
+  q:"What is the synonym of ABUNDANT?",
+  a:["Scarce","Limited","Plentiful","Empty"],
+  correct:2,
+  explanation:"Abundant means existing in large quantities."
+ },
+ {
+  id:"seed-3",level:"Professional",subject:"math",
+  q:"What is 25% of 800?",
+  a:["100","150","200","250"],
+  correct:2,
+  explanation:"800 multiplied by 0.25 equals 200."
+ },
+ {
+  id:"seed-4",level:"Professional",subject:"math",
+  q:"A worker earns ₱500 per day. How much will the worker earn in 12 days?",
+  a:["₱5,000","₱5,500","₱6,000","₱6,500"],
+  correct:2,
+  explanation:"₱500 multiplied by 12 equals ₱6,000."
+ },
+ {
+  id:"seed-5",level:"Professional",subject:"logic",
+  q:"Find the next number: 2, 4, 8, 16, __.",
+  a:["20","24","30","32"],
+  correct:3,
+  explanation:"Each number is multiplied by 2."
+ },
+ {
+  id:"seed-6",level:"Professional",subject:"logic",
+  q:"Which does not belong to the group?",
+  a:["Apple","Mango","Banana","Carrot"],
+  correct:3,
+  explanation:"Carrot is a vegetable; the others are fruits."
+ },
+ {
+  id:"seed-7",level:"Professional",subject:"general",
+  q:"What is the supreme law of the Philippines?",
+  a:["Civil Code","1987 Constitution","Labor Code","Penal Code"],
+  correct:1,
+  explanation:"The 1987 Philippine Constitution is the supreme law."
+ },
+ {
+  id:"seed-8",level:"Professional",subject:"general",
+  q:"How many branches of government does the Philippines have?",
+  a:["Two","Three","Four","Five"],
+  correct:1,
+  explanation:"The three branches are Executive, Legislative and Judicial."
+ }
+];
+
+let questions = loadQuestions();
+
+function loadQuestions(){
+ try{
+  const saved=localStorage.getItem(STORAGE_KEY);
+  return saved ? JSON.parse(saved) : starterQuestions;
+ }catch(e){
+  return starterQuestions;
+ }
+}
+
+function persist(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(questions));
+ updateStats();
+ renderQuestions();
+}
+
+function notify(message){
+ const box=document.getElementById("message");
+ box.textContent=message;
+ box.style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function updateStats(){
+ document.getElementById("total").textContent=questions.length;
+ document.getElementById("professional").textContent=
+  questions.filter(q=>q.level==="Professional").length;
+ document.getElementById("subprofessional").textContent=
+  questions.filter(q=>q.level==="Subprofessional").length;
+}
+
+function clearForm(){
+ ["editId","question","a","b","c","d","explanation"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+ document.getElementById("level").value="Professional";
+ document.getElementById("subject").value="english";
+ document.getElementById("correct").value="0";
+}
+
+function saveQuestion(){
+ const editId=document.getElementById("editId").value;
+ const q=document.getElementById("question").value.trim();
+ const a=["a","b","c","d"].map(id=>document.getElementById(id).value.trim());
+ const explanation=document.getElementById("explanation").value.trim();
+
+ if(!q || a.some(x=>!x) || !explanation){
+  alert("Please complete the question, all four options and explanation.");
+  return;
+ }
+
+ const item={
+  id:editId || "q-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),
+  level:document.getElementById("level").value,
+  subject:document.getElementById("subject").value,
+  q:q,
+  a:a,
+  correct:Number(document.getElementById("correct").value),
+  explanation:explanation
+ };
+
+ if(editId){
+  const index=questions.findIndex(x=>x.id===editId);
+  if(index!==-1) questions[index]=item;
+ }else{
+  questions.push(item);
+ }
+
+ persist();
+ clearForm();
+ notify(editId ? "Question updated successfully!" : "New question saved!");
+}
+
+function editQuestion(id){
+ const item=questions.find(x=>x.id===id);
+ if(!item)return;
+
+ document.getElementById("editId").value=item.id;
+ document.getElementById("level").value=item.level;
+ document.getElementById("subject").value=item.subject;
+ document.getElementById("question").value=item.q;
+
+ ["a","b","c","d"].forEach((key,i)=>{
+  document.getElementById(key).value=item.a[i];
+ });
+
+ document.getElementById("correct").value=item.correct;
+ document.getElementById("explanation").value=item.explanation;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteQuestion(id){
+ if(!confirm("Delete this question permanently from this browser?"))return;
+ questions=questions.filter(x=>x.id!==id);
+ persist();
+ notify("Question deleted.");
+}
+
+function renderQuestions(){
+ const level=document.getElementById("filterLevel").value;
+ const subject=document.getElementById("filterSubject").value;
+ const search=document.getElementById("search").value.toLowerCase();
+
+ const list=document.getElementById("questionList");
+ const filtered=questions.filter(q=>
+  (level==="all" || q.level===level) &&
+  (subject==="all" || q.subject===subject) &&
+  q.q.toLowerCase().includes(search)
+ );
+
+ list.innerHTML="";
+
+ if(!filtered.length){
+  list.textContent="No matching questions found.";
+  return;
+ }
+
+ filtered.forEach(q=>{
+  const card=document.createElement("div");
+  card.className="question";
+
+  const title=document.createElement("strong");
+  title.textContent=q.q;
+
+  const tags=document.createElement("div");
+  tags.className="tag";
+  tags.textContent=q.level+" | "+q.subject;
+
+  const answer=document.createElement("p");
+  answer.className="hint";
+  answer.textContent="Correct answer: "+q.a[q.correct];
+
+  const edit=document.createElement("button");
+  edit.className="small";
+  edit.textContent="EDIT";
+  edit.onclick=()=>editQuestion(q.id);
+
+  const del=document.createElement("button");
+  del.className="small danger";
+  del.textContent="DELETE";
+  del.onclick=()=>deleteQuestion(q.id);
+
+  card.append(title,tags,answer,edit,del);
+  list.appendChild(card);
+ });
+}
+
+function validateQuestion(q){
+ return q &&
+  ["Professional","Subprofessional"].includes(q.level) &&
+  ["english","math","logic","general"].includes(q.subject) &&
+  typeof q.q==="string" && q.q.trim() &&
+  Array.isArray(q.a) && q.a.length===4 &&
+  q.a.every(x=>typeof x==="string" && x.trim()) &&
+  Number.isInteger(q.correct) && q.correct>=0 && q.correct<=3 &&
+  typeof q.explanation==="string" && q.explanation.trim();
+}
+
+function importQuestions(){
+ try{
+  const data=JSON.parse(document.getElementById("bulk").value);
+  if(!Array.isArray(data) || data.length===0)throw Error("Expected a non-empty JSON array.");
+  if(!data.every(validateQuestion))throw Error("One or more questions have missing or invalid fields.");
+
+  const incoming=data.map((q,i)=>({
+   ...q,
+   id:"import-"+Date.now()+"-"+i+"-"+Math.random().toString(36).slice(2,6)
+  }));
+
+  questions.push(...incoming);
+  persist();
+  document.getElementById("bulk").value="";
+  notify(incoming.length+" questions imported successfully!");
+ }catch(e){
+  alert("Import failed: "+e.message);
+ }
+}
+
+function exportQuestions(){
+ const blob=new Blob([JSON.stringify(questions,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+ link.href=url;
+ link.download="daily-brain-boost-questions.json";
+ link.click();
+ URL.revokeObjectURL(url);
+ notify("Question bank export started.");
+}
+
+async function copyQuestions(){
+ try{
+  await navigator.clipboard.writeText(JSON.stringify(questions,null,2));
+  notify("Question bank copied!");
+ }catch(e){
+  alert("Copy not available. Please use Download JSON instead.");
+ }
+}
+
+function deleteAll(){
+ if(!confirm("Are you sure? This deletes all questions saved in this browser. Export a backup first."))return;
+ questions=[];
+ persist();
+ clearForm();
+ notify("All questions deleted from this browser.");
+}
+
+updateStats();
+renderQuestions();
+</script>
+</body>
+</html>
+
