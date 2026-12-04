@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,374 +6,561 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Daily Brain Boost PH</title>
 <style>
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f2f6fc;
-  color:#172b4d;
-}
-header {
-  background:linear-gradient(135deg,#123d78,#2878d0);
-  color:white;
-  padding:28px 18px;
-  text-align:center;
-}
-header h1 { margin:0 0 8px; font-size:25px; }
-header p { margin:0; font-size:13px; }
-main { max-width:650px; margin:auto; padding:18px; }
-.card {
-  background:white;
-  padding:20px;
-  border-radius:15px;
-  margin-bottom:16px;
-  box-shadow:0 3px 12px #142b4910;
-}
-h2 { margin-top:0; font-size:20px; }
-select,button {
-  width:100%;
-  padding:13px;
-  border-radius:9px;
-  font-size:15px;
-}
-select {
-  border:1px solid #ccd6e5;
-  background:white;
-  margin:8px 0 14px;
-}
-button {
-  border:0;
-  background:#216bc1;
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
-  margin-top:9px;
-}
-button:disabled { opacity:.5; }
-.option {
-  display:block;
-  width:100%;
-  text-align:left;
-  background:#f3f6fb;
-  color:#172b4d;
-  border:1px solid #dce4ef;
-  margin:9px 0;
-  font-weight:normal;
-}
-.option.selected { border:2px solid #2878d0; }
-.option.correct { background:#d9f7e5; border-color:#1b9a55; }
-.option.wrong { background:#ffe2e2; border-color:#dc4545; }
-#feedback {
-  padding:13px;
-  border-radius:9px;
-  margin-top:12px;
-  line-height:1.5;
-}
-.hidden { display:none; }
-.small { color:#64748b; font-size:13px; }
-.progress {
-  height:9px;
-  background:#e4eaf2;
-  border-radius:10px;
-  overflow:hidden;
-  margin:12px 0;
-}
-#bar {
-  height:100%;
-  width:0%;
-  background:#2878d0;
-}
-footer {
-  text-align:center;
-  color:#718096;
-  font-size:12px;
-  padding:20px;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f6fc;color:#172b4d}
+header{background:linear-gradient(135deg,#123d78,#2878d0);color:white;padding:28px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:25px}
+header p{margin:0;font-size:13px}
+main{max-width:750px;margin:auto;padding:18px}
+.card{background:white;padding:20px;border-radius:15px;margin-bottom:16px;box-shadow:0 3px 12px #142b4910}
+h2{margin-top:0;font-size:20px}
+select,button{width:100%;padding:13px;border-radius:9px;font-size:15px}
+select{border:1px solid #ccd6e5;background:white;margin:8px 0 14px}
+button{border:0;background:#216bc1;color:white;font-weight:bold;cursor:pointer;margin-top:9px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.option{display:block;width:100%;text-align:left;background:#f3f6fb;color:#172b4d;border:1px solid #dce4ef;margin:9px 0;font-weight:normal}
+.option.selected{border:2px solid #2878d0}
+.option.correct{background:#d9f7e5;border-color:#1b9a55}
+.option.wrong{background:#ffe2e2;border-color:#dc4545}
+#feedback{padding:13px;border-radius:9px;margin-top:12px;line-height:1.5}
+.hidden{display:none!important}
+.small{color:#64748b;font-size:13px}
+.progress{height:9px;background:#e4eaf2;border-radius:10px;overflow:hidden;margin:12px 0}
+#bar{height:100%;width:0%;background:#2878d0}
+footer{text-align:center;color:#718096;font-size:12px;padding:20px}
+.green{background:#16845b}
+.gray{background:#64748b}
+.exam-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.timer{font-size:20px;font-weight:bold;color:#c0392b;background:#fff0f0;padding:9px 13px;border-radius:9px}
+.navigator{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:14px 0}
+.nav-btn{padding:9px 2px;margin:0;background:#e8edf5;color:#172b4d;font-size:12px}
+.nav-btn.current{background:#216bc1;color:white}
+.nav-btn.answered{background:#d9f7e5;color:#14532d}
+.nav-btn.current.answered{background:#216bc1;color:white;border:2px solid #16845b}
+.exam-choice{display:block;text-align:left;background:#f3f6fb;color:#172b4d;border:1px solid #dce4ef;margin:9px 0;font-weight:normal}
+.exam-choice.selected{border:2px solid #216bc1;background:#e7f1ff}
+.exam-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.exam-controls button{margin-top:5px}
+.review-item{border:1px solid #dce4ef;border-radius:10px;padding:13px;margin:12px 0}
+.review-item.right{border-left:5px solid #16845b}
+.review-item.wrong{border-left:5px solid #dc4545}
+.review-item p{line-height:1.5}
+@media(max-width:450px){.navigator{grid-template-columns:repeat(6,1fr)}}
 </style>
 </head>
 <body>
-
 <header>
-  <h1>🧠 DAILY BRAIN BOOST PH</h1>
-  <p>Train Your Mind. Boost Your Knowledge. Pass Your Exam!</p>
+<h1>🧠 DAILY BRAIN BOOST PH</h1>
+<p>Train Your Mind. Boost Your Knowledge. Pass Your Exam!</p>
 </header>
 
 <main>
-  <section class="card" id="home">
-    <h2>Welcome, Future Civil Servant!</h2>
-    <p>Choose your examination and start practicing today.</p>
+<section class="card" id="home">
+<h2>Welcome, Future Civil Servant!</h2>
+<p>Choose your learning mode.</p>
 
-    <label>Examination Level</label>
-    <select id="level">
-      <option>Professional</option>
-      <option>Subprofessional</option>
-    </select>
+<label>Examination Level</label>
+<select id="level">
+<option>Professional</option>
+<option>Subprofessional</option>
+</select>
 
-    <label>Choose a Subject</label>
-    <select id="subject">
-      <option value="all">All Subjects</option>
-      <option value="english">English</option>
-      <option value="math">Numerical Ability</option>
-      <option value="logic">Analytical Ability</option>
-      <option value="general">General Information</option>
-    </select>
+<label>Practice Reviewer Subject</label>
+<select id="subject">
+<option value="all">All Subjects</option>
+<option value="english">English</option>
+<option value="math">Numerical Ability</option>
+<option value="logic">Analytical Ability</option>
+<option value="general">General Information</option>
+<option value="verbal">Verbal Ability</option>
+<option value="numerical">Numerical Ability</option>
+<option value="analytical">Analytical Ability</option>
+<option value="clerical">Clerical Ability</option>
+</select>
 
-    <button onclick="startQuiz()">START REVIEWING</button>
-  </section>
+<button onclick="startQuiz()">📚 START PRACTICE REVIEWER</button>
+<button class="green" onclick="startMockExam()">📝 START MOCK EXAMINATION</button>
+<p class="small">Mock examination follows the respective CSE test-proper format. It requires a complete question bank before starting.</p>
+</section>
 
-  <section class="card hidden" id="quiz">
-    <p class="small" id="examLabel"></p>
-    <div style="display:flex;justify-content:space-between">
-      <strong id="questionNumber"></strong>
-      <strong id="score">Score: 0</strong>
-    </div>
-    <div class="progress"><div id="bar"></div></div>
-    <h2 id="question"></h2>
-    <div id="options"></div>
-    <div id="feedback" class="hidden"></div>
-    <button id="next" class="hidden" onclick="nextQuestion()">NEXT QUESTION →</button>
-  </section>
+<!-- PRACTICE REVIEWER -->
+<section class="card hidden" id="quiz">
+<p class="small" id="examLabel"></p>
+<div style="display:flex;justify-content:space-between">
+<strong id="questionNumber"></strong>
+<strong id="score">Score: 0</strong>
+</div>
+<div class="progress"><div id="bar"></div></div>
+<h2 id="question"></h2>
+<div id="options"></div>
+<div id="feedback" class="hidden"></div>
+<button id="next" class="hidden" onclick="nextQuestion()">NEXT QUESTION →</button>
+</section>
 
-  <section class="card hidden" id="result">
-    <h2>🎉 Quiz Completed!</h2>
-    <h1 id="finalScore"></h1>
-    <p id="remark"></p>
-    <button onclick="startQuiz()">TRY AGAIN</button>
-    <button onclick="goHome()" style="background:#64748b">BACK TO HOME</button>
-  </section>
+<section class="card hidden" id="result">
+<h2>🎉 Practice Completed!</h2>
+<h1 id="finalScore"></h1>
+<p id="remark"></p>
+<button onclick="startQuiz()">TRY AGAIN</button>
+<button class="gray" onclick="goHome()">BACK TO HOME</button>
+</section>
+
+<!-- MOCK EXAM -->
+<section class="card hidden" id="mock">
+<div class="exam-top">
+<div>
+<strong id="mockLevel"></strong>
+<p class="small" id="mockDetails"></p>
+</div>
+<div class="timer" id="timer">00:00:00</div>
+</div>
+
+<div class="progress"><div id="mockBar"></div></div>
+<div class="exam-top">
+<strong id="mockNumber"></strong>
+<strong id="answeredCount">Answered: 0</strong>
+</div>
+
+<h2 id="mockQuestion"></h2>
+<div id="mockOptions"></div>
+
+<div class="exam-controls">
+<button class="gray" id="prevBtn" onclick="moveMock(-1)">← PREVIOUS</button>
+<button id="nextBtn" onclick="moveMock(1)">NEXT →</button>
+</div>
+
+<hr style="border:0;border-top:1px solid #e4eaf2;margin:20px 0">
+<h3>Question Navigator</h3>
+<p class="small">Green = answered. Blue = current question. Gray = unanswered.</p>
+<div class="navigator" id="navigator"></div>
+
+<button class="green" onclick="confirmSubmit()">SUBMIT EXAMINATION</button>
+</section>
+
+<!-- MOCK RESULT -->
+<section class="card hidden" id="mockResult">
+<h2>📝 Mock Examination Result</h2>
+<h1 id="mockFinalScore"></h1>
+<h2 id="mockPercent"></h2>
+<p id="mockRemark"></p>
+<p id="mockTime"></p>
+<button onclick="showMockReview()">REVIEW MY ANSWERS</button>
+<button class="gray" onclick="goHome()">BACK TO HOME</button>
+</section>
+
+<!-- ANSWER REVIEW -->
+<section class="card hidden" id="mockReview">
+<h2>Answer Review</h2>
+<p class="small">Review your answers, correct answers, and explanations.</p>
+<div id="reviewList"></div>
+<button class="gray" onclick="backToMockResult()">BACK TO RESULTS</button>
+</section>
 </main>
 
-<footer>
-  © 2026 Daily Brain Boost PH | Learn Something Every Day
-</footer>
+<footer>© 2026 Daily Brain Boost PH | Learn Something Every Day</footer>
 
 <script>
-let questions = [];
+let questions=[];
+let quizQuestions=[];
+let current=0;
+let points=0;
+let answered=false;
 
-let quizQuestions = [];
-let current = 0;
-let points = 0;
-let answered = false;
+const EXAM_CONFIG={
+ Professional:{count:150,minutes:190},
+ Subprofessional:{count:145,minutes:160}
+};
 
-// Load questions from the GitHub questions.json file
-async function loadQuestions() {
-  try {
-    const response = await fetch("./questions.json?v=" + Date.now());
+let mockQuestions=[];
+let mockAnswers=[];
+let mockCurrent=0;
+let mockSeconds=0;
+let mockTimer=null;
+let mockFinished=false;
+let mockStartedAt=null;
+let mockElapsed=0;
 
-    if (!response.ok) {
-      throw new Error("Could not load questions.json");
-    }
-
-    const data = await response.json();
-
-    if (!Array.isArray(data)) {
-      throw new Error("Invalid question file format");
-    }
-
-    questions = data.filter(q =>
-      q &&
-      typeof q.level === "string" &&
-      typeof q.subject === "string" &&
-      typeof q.q === "string" &&
-      Array.isArray(q.a) &&
-      q.a.length >= 2 &&
-      Number.isInteger(q.correct) &&
-      q.correct >= 0 &&
-      q.correct < q.a.length
-    );
-
-    if (questions.length === 0) {
-      throw new Error("No valid questions found");
-    }
-
-    return true;
-
-  } catch (error) {
-    console.error(error);
-    return false;
-  }
+function shuffle(array){
+ const copy=[...array];
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
 }
 
-async function startQuiz() {
-  const subject = document.getElementById("subject").value;
-  const level = document.getElementById("level").value;
-  const startButton = document.querySelector("#home button");
-
-  startButton.disabled = true;
-  startButton.textContent = "LOADING QUESTIONS...";
-
-  const loaded = await loadQuestions();
-
-  startButton.disabled = false;
-  startButton.textContent = "START REVIEWING";
-
-  if (!loaded) {
-    alert("Unable to load questions. Please check your internet connection or questions.json file.");
-    return;
-  }
-
-  quizQuestions = questions.filter(q =>
-    q.level.toLowerCase() === level.toLowerCase() &&
-    (subject === "all" || q.subject.toLowerCase() === subject)
+async function loadQuestions(){
+ try{
+  const response=await fetch("./questions.json?v="+Date.now());
+  if(!response.ok) throw new Error("Could not load questions.json");
+  const data=await response.json();
+  if(!Array.isArray(data)) throw new Error("Invalid question file");
+  questions=data.filter(q=>
+   q&&typeof q.level==="string"&&
+   typeof q.subject==="string"&&
+   typeof q.q==="string"&&
+   Array.isArray(q.a)&&q.a.length>=2&&
+   Number.isInteger(q.correct)&&
+   q.correct>=0&&q.correct<q.a.length
   );
-
-  if (quizQuestions.length === 0) {
-    alert("No questions available for " + level +
-      " - " + (subject === "all" ? "All Subjects" : subject) +
-      ". Please add questions in the Admin Dashboard and upload the updated questions.json file.");
-    return;
-  }
-
-  quizQuestions.sort(() => Math.random() - 0.5);
-
-  current = 0;
-  points = 0;
-
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("result").classList.add("hidden");
-  document.getElementById("quiz").classList.remove("hidden");
-
-  document.getElementById("examLabel").textContent =
-    level + " CSE Reviewer";
-
-  showQuestion();
+  return questions.length>0;
+ }catch(error){
+  console.error(error);
+  return false;
+ }
 }
 
-function showQuestion() {
-  answered = false;
-
-  const q = quizQuestions[current];
-
-  document.getElementById("questionNumber").textContent =
-    "Question " + (current + 1) + " of " + quizQuestions.length;
-
-  document.getElementById("score").textContent =
-    "Score: " + points;
-
-  document.getElementById("bar").style.width =
-    (current / quizQuestions.length * 100) + "%";
-
-  document.getElementById("question").textContent = q.q;
-
-  const options = document.getElementById("options");
-  options.innerHTML = "";
-
-  q.a.forEach((answer, index) => {
-    const button = document.createElement("button");
-
-    button.className = "option";
-    button.textContent =
-      String.fromCharCode(65 + index) + ". " + answer;
-
-    button.onclick = () => checkAnswer(index);
-
-    options.appendChild(button);
-  });
-
-  document.getElementById("feedback").classList.add("hidden");
-  document.getElementById("next").classList.add("hidden");
+function hideAll(){
+ ["home","quiz","result","mock","mockResult","mockReview"].forEach(id=>{
+  document.getElementById(id).classList.add("hidden");
+ });
 }
 
-function checkAnswer(selected) {
-  if (answered) return;
-
-  answered = true;
-
-  const q = quizQuestions[current];
-  const buttons = document.querySelectorAll(".option");
-  const feedback = document.getElementById("feedback");
-
-  buttons.forEach((button, index) => {
-    button.disabled = true;
-
-    if (index === q.correct) {
-      button.classList.add("correct");
-    }
-
-    if (index === selected && selected !== q.correct) {
-      button.classList.add("wrong");
-    }
-  });
-
-  feedback.replaceChildren();
-
-  const heading = document.createElement("strong");
-
-  if (selected === q.correct) {
-    points++;
-
-    feedback.style.background = "#d9f7e5";
-    heading.textContent = "✓ Correct!";
-  } else {
-    feedback.style.background = "#ffe2e2";
-    heading.textContent = "✗ Incorrect!";
-
-    const answerText = document.createElement("div");
-    answerText.textContent = "Correct answer: " + q.a[q.correct];
-
-    feedback.appendChild(heading);
-    feedback.appendChild(document.createElement("br"));
-    feedback.appendChild(answerText);
-  }
-
-  const explanation = document.createElement("div");
-  explanation.textContent = q.explanation || "No explanation available.";
-
-  if (selected === q.correct) {
-    feedback.appendChild(heading);
-  }
-
-  feedback.appendChild(document.createElement("br"));
-  feedback.appendChild(explanation);
-
-  document.getElementById("score").textContent =
-    "Score: " + points;
-
-  feedback.classList.remove("hidden");
-
-  document.getElementById("next").classList.remove("hidden");
-
-  document.getElementById("next").textContent =
-    current === quizQuestions.length - 1
-      ? "SEE MY RESULT"
-      : "NEXT QUESTION →";
+function goHome(){
+ clearInterval(mockTimer);
+ hideAll();
+ document.getElementById("home").classList.remove("hidden");
 }
 
-function nextQuestion() {
-  current++;
+// PRACTICE REVIEWER
+async function startQuiz(){
+ const subject=document.getElementById("subject").value;
+ const level=document.getElementById("level").value;
+ const button=document.querySelector("#home button");
 
-  if (current < quizQuestions.length) {
-    showQuestion();
-  } else {
-    showResult();
-  }
+ button.disabled=true;
+ button.textContent="LOADING QUESTIONS...";
+ const loaded=await loadQuestions();
+ button.disabled=false;
+ button.textContent="📚 START PRACTICE REVIEWER";
+
+ if(!loaded){
+  alert("Unable to load questions. Check your internet connection or questions.json file.");
+  return;
+ }
+
+ quizQuestions=questions.filter(q=>
+  q.level.toLowerCase()===level.toLowerCase()&&
+  (subject==="all"||q.subject.toLowerCase()===subject)
+ );
+
+ if(quizQuestions.length===0){
+  alert("No questions available for "+level+" - "+subject+". Add questions in Admin and upload the updated questions.json.");
+  return;
+ }
+
+ quizQuestions=shuffle(quizQuestions);
+ current=0;
+ points=0;
+ hideAll();
+ document.getElementById("quiz").classList.remove("hidden");
+ document.getElementById("examLabel").textContent=level+" CSE Practice Reviewer";
+ showQuestion();
 }
 
-function showResult() {
-  document.getElementById("quiz").classList.add("hidden");
-  document.getElementById("result").classList.remove("hidden");
+function showQuestion(){
+ answered=false;
+ const q=quizQuestions[current];
+ document.getElementById("questionNumber").textContent="Question "+(current+1)+" of "+quizQuestions.length;
+ document.getElementById("score").textContent="Score: "+points;
+ document.getElementById("bar").style.width=(current/quizQuestions.length*100)+"%";
+ document.getElementById("question").textContent=q.q;
+ const options=document.getElementById("options");
+ options.replaceChildren();
 
-  const percent = Math.round(
-    points / quizQuestions.length * 100
+ q.a.forEach((answer,index)=>{
+  const button=document.createElement("button");
+  button.className="option";
+  button.textContent=String.fromCharCode(65+index)+". "+answer;
+  button.onclick=()=>checkAnswer(index);
+  options.appendChild(button);
+ });
+ document.getElementById("feedback").classList.add("hidden");
+ document.getElementById("next").classList.add("hidden");
+}
+
+function checkAnswer(selected){
+ if(answered)return;
+ answered=true;
+ const q=quizQuestions[current];
+ const buttons=document.querySelectorAll(".option");
+ const feedback=document.getElementById("feedback");
+
+ buttons.forEach((button,index)=>{
+  button.disabled=true;
+  if(index===q.correct)button.classList.add("correct");
+  if(index===selected&&selected!==q.correct)button.classList.add("wrong");
+ });
+
+ feedback.replaceChildren();
+ const heading=document.createElement("strong");
+ if(selected===q.correct){
+  points++;
+  feedback.style.background="#d9f7e5";
+  heading.textContent="✓ Correct!";
+ }else{
+  feedback.style.background="#ffe2e2";
+  heading.textContent="✗ Incorrect!";
+  const answerText=document.createElement("p");
+  answerText.textContent="Correct answer: "+q.a[q.correct];
+  feedback.appendChild(answerText);
+ }
+ feedback.prepend(heading);
+ const explanation=document.createElement("p");
+ explanation.textContent=q.explanation||"No explanation available.";
+ feedback.appendChild(explanation);
+ document.getElementById("score").textContent="Score: "+points;
+ feedback.classList.remove("hidden");
+ document.getElementById("next").classList.remove("hidden");
+ document.getElementById("next").textContent=current===quizQuestions.length-1?"SEE MY RESULT":"NEXT QUESTION →";
+}
+
+function nextQuestion(){
+ current++;
+ if(current<quizQuestions.length)showQuestion();
+ else showResult();
+}
+
+function showResult(){
+ hideAll();
+ document.getElementById("result").classList.remove("hidden");
+ const percent=Math.round(points/quizQuestions.length*100);
+ document.getElementById("finalScore").textContent=points+" / "+quizQuestions.length+" ("+percent+"%)";
+ document.getElementById("remark").textContent=
+  percent>=80?"Excellent work! Keep up the great job!":
+  percent>=50?"Good effort! Keep practicing!":
+  "Don't give up! Review your mistakes and try again.";
+}
+
+// MOCK EXAMINATION
+async function startMockExam(){
+ const level=document.getElementById("level").value;
+ const config=EXAM_CONFIG[level];
+
+ const button=document.querySelector("#home button.green");
+ button.disabled=true;
+ button.textContent="CHECKING QUESTION BANK...";
+
+ const loaded=await loadQuestions();
+
+ button.disabled=false;
+ button.textContent="📝 START MOCK EXAMINATION";
+
+ if(!loaded){
+  alert("Unable to load questions.json. Please check your internet connection.");
+  return;
+ }
+
+ const available=questions.filter(q=>q.level.toLowerCase()===level.toLowerCase());
+
+ if(available.length<config.count){
+  alert(
+   level+" Mock Examination needs "+config.count+
+   " valid questions, but your question bank currently has only "+
+   available.length+". Please add "+
+   (config.count-available.length)+
+   " more questions for this level before starting."
   );
+  return;
+ }
 
-  document.getElementById("finalScore").textContent =
-    points + " / " + quizQuestions.length + " (" + percent + "%)";
+ mockQuestions=shuffle(available).slice(0,config.count).map(q=>{
+  const choices=q.a.map((answer,index)=>({answer,index}));
+  const mixed=shuffle(choices);
+  return {
+   ...q,
+   a:mixed.map(item=>item.answer),
+   correct:mixed.findIndex(item=>item.index===q.correct)
+  };
+ });
 
-  document.getElementById("remark").textContent =
-    percent >= 80
-      ? "Excellent work! Keep up the great job!"
-      : percent >= 50
-        ? "Good effort! Keep practicing!"
-        : "Don't give up! Review your mistakes and try again.";
+ mockAnswers=Array(config.count).fill(null);
+ mockCurrent=0;
+ mockSeconds=config.minutes*60;
+ mockFinished=false;
+ mockStartedAt=Date.now();
+
+ hideAll();
+ document.getElementById("mock").classList.remove("hidden");
+ document.getElementById("mockLevel").textContent=level+" Mock Examination";
+ document.getElementById("mockDetails").textContent=
+  config.count+" questions • "+config.minutes+" minutes";
+ renderMockQuestion();
+ renderNavigator();
+ updateTimer();
+ clearInterval(mockTimer);
+ mockTimer=setInterval(()=>{
+  mockSeconds--;
+  updateTimer();
+  if(mockSeconds<=0){
+   clearInterval(mockTimer);
+   submitMock(true);
+  }
+ },1000);
 }
 
-function goHome() {
-  document.getElementById("result").classList.add("hidden");
-  document.getElementById("home").classList.remove("hidden");
+function updateTimer(){
+ const h=Math.floor(mockSeconds/3600);
+ const m=Math.floor((mockSeconds%3600)/60);
+ const s=mockSeconds%60;
+ document.getElementById("timer").textContent=
+  String(h).padStart(2,"0")+":"+
+  String(m).padStart(2,"0")+":"+
+  String(s).padStart(2,"0");
+ if(mockSeconds<=300)document.getElementById("timer").style.color="#c0392b";
+}
+
+function renderMockQuestion(){
+ const q=mockQuestions[mockCurrent];
+ document.getElementById("mockNumber").textContent=
+  "Question "+(mockCurrent+1)+" of "+mockQuestions.length;
+ document.getElementById("mockQuestion").textContent=q.q;
+ document.getElementById("mockBar").style.width=
+  (mockCurrent/mockQuestions.length*100)+"%";
+
+ const options=document.getElementById("mockOptions");
+ options.replaceChildren();
+
+ q.a.forEach((answer,index)=>{
+  const button=document.createElement("button");
+  button.className="exam-choice";
+  if(mockAnswers[mockCurrent]===index)button.classList.add("selected");
+  button.textContent=String.fromCharCode(65+index)+". "+answer;
+  button.onclick=()=>selectMockAnswer(index);
+  options.appendChild(button);
+ });
+
+ document.getElementById("prevBtn").disabled=mockCurrent===0;
+ document.getElementById("nextBtn").disabled=mockCurrent===mockQuestions.length-1;
+ document.getElementById("answeredCount").textContent=
+  "Answered: "+mockAnswers.filter(a=>a!==null).length;
+}
+
+function selectMockAnswer(index){
+ mockAnswers[mockCurrent]=index;
+ renderMockQuestion();
+ renderNavigator();
+}
+
+function moveMock(direction){
+ const next=mockCurrent+direction;
+ if(next<0||next>=mockQuestions.length)return;
+ mockCurrent=next;
+ renderMockQuestion();
+ renderNavigator();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function jumpToQuestion(index){
+ mockCurrent=index;
+ renderMockQuestion();
+ renderNavigator();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderNavigator(){
+ const nav=document.getElementById("navigator");
+ nav.replaceChildren();
+
+ mockAnswers.forEach((answer,index)=>{
+  const button=document.createElement("button");
+  button.className="nav-btn";
+  if(answer!==null)button.classList.add("answered");
+  if(index===mockCurrent)button.classList.add("current");
+  button.textContent=index+1;
+  button.onclick=()=>jumpToQuestion(index);
+  nav.appendChild(button);
+ });
+ document.getElementById("answeredCount").textContent=
+  "Answered: "+mockAnswers.filter(a=>a!==null).length;
+}
+
+function confirmSubmit(){
+ const unanswered=mockAnswers.filter(a=>a===null).length;
+ const message=unanswered>0?
+  "You still have "+unanswered+" unanswered questions. Submit anyway?":
+  "Are you sure you want to submit your examination?";
+ if(confirm(message))submitMock(false);
+}
+
+function submitMock(autoSubmitted){
+ if(mockFinished)return;
+ mockFinished=true;
+ clearInterval(mockTimer);
+ mockElapsed=Math.max(0,Math.floor((Date.now()-mockStartedAt)/1000));
+
+ let correct=0;
+ mockQuestions.forEach((q,index)=>{
+  if(mockAnswers[index]===q.correct)correct++;
+ });
+
+ const total=mockQuestions.length;
+ const percent=Math.round(correct/total*100);
+ const target=percent>=80;
+
+ hideAll();
+ document.getElementById("mockResult").classList.remove("hidden");
+ document.getElementById("mockFinalScore").textContent=correct+" / "+total;
+ document.getElementById("mockPercent").textContent=percent+"%";
+ document.getElementById("mockRemark").textContent=
+  (target?"Practice target achieved!":"Keep practicing!")+
+  " "+(autoSubmitted?"Your time has ended. ":"")+
+  "This 80% target is a practice benchmark, not an official CSC rating.";
+ document.getElementById("mockTime").textContent=
+  "Time used: "+formatDuration(mockElapsed)+
+  " • Unanswered: "+mockAnswers.filter(a=>a===null).length;
+}
+
+function formatDuration(seconds){
+ const h=Math.floor(seconds/3600);
+ const m=Math.floor((seconds%3600)/60);
+ const s=seconds%60;
+ return String(h).padStart(2,"0")+":"+
+  String(m).padStart(2,"0")+":"+
+  String(s).padStart(2,"0");
+}
+
+function showMockReview(){
+ hideAll();
+ document.getElementById("mockReview").classList.remove("hidden");
+ const list=document.getElementById("reviewList");
+ list.replaceChildren();
+
+ mockQuestions.forEach((q,index)=>{
+  const selected=mockAnswers[index];
+  const isCorrect=selected===q.correct;
+  const item=document.createElement("div");
+  item.className="review-item "+(isCorrect?"right":"wrong");
+
+  const title=document.createElement("strong");
+  title.textContent="Question "+(index+1)+": "+(isCorrect?"Correct":"Incorrect");
+  item.appendChild(title);
+
+  const question=document.createElement("p");
+  question.textContent=q.q;
+  item.appendChild(question);
+
+  const yourAnswer=document.createElement("p");
+  yourAnswer.textContent="Your answer: "+(selected===null?"Not answered":q.a[selected]);
+  item.appendChild(yourAnswer);
+
+  const correctAnswer=document.createElement("p");
+  correctAnswer.textContent="Correct answer: "+q.a[q.correct];
+  item.appendChild(correctAnswer);
+
+  const explanation=document.createElement("p");
+  explanation.textContent="Explanation: "+(q.explanation||"No explanation available.");
+  item.appendChild(explanation);
+
+  list.appendChild(item);
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function backToMockResult(){
+ hideAll();
+ document.getElementById("mockResult").classList.remove("hidden");
 }
 </script>
-
-
 </body>
 </html>
