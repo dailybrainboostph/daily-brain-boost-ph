@@ -208,12 +208,44 @@ footer{text-align:center;color:#718096;font-size:12px;padding:20px}
 <!-- MOCK RESULT -->
 <section class="card hidden" id="mockResult">
 <h2>📝 Mock Examination Result</h2>
-<h1 id="mockFinalScore"></h1>
-<h2 id="mockPercent"></h2>
-<p id="mockRemark"></p>
-<p id="mockTime"></p>
-<button onclick="showMockReview()">REVIEW MY ANSWERS</button>
-<button class="gray" onclick="goHome()">BACK TO HOME</button>
+ <div class="result-box">
+  <span>YOUR FINAL SCORE</span>
+  <strong id="mockFinalScore">0 / 150</strong>
+  <span id="mockPercent">0%</span>
+ </div>
+
+ <div class="result-grid">
+  <div class="result-box">
+   <strong id="correctCount">0</strong>
+   <span>Correct Answers</span>
+  </div>
+  <div class="result-box">
+   <strong id="incorrectCount">0</strong>
+   <span>Incorrect Answers</span>
+  </div>
+  <div class="result-box">
+   <strong id="unansweredCount">0</strong>
+   <span>Unanswered</span>
+  </div>
+  <div class="result-box">
+   <strong id="timeUsed">00:00:00</strong>
+   <span>Time Used</span>
+  </div>
+ </div>
+
+ <div class="benchmark" id="benchmarkResult"></div>
+
+ <h3>📊 Subject Performance</h3>
+ <p class="small">Your score for each subject in this examination.</p>
+ <div class="performance-section" id="subjectPerformance"></div>
+
+ <h3>📝 Overall Assessment</h3>
+ <p id="mockRemark"></p>
+ <p class="small" id="mockTime"></p>
+
+ <button onclick="showMockReview()">REVIEW MY ANSWERS</button>
+ <button class="gray" onclick="goHome()">BACK TO HOME</button>
+</section>
 </section>
 
 <!-- ANSWER REVIEW -->
