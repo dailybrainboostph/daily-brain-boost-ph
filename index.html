@@ -46,6 +46,74 @@ footer{text-align:center;color:#718096;font-size:12px;padding:20px}
 .review-item.wrong{border-left:5px solid #dc4545}
 .review-item p{line-height:1.5}
 @media(max-width:450px){.navigator{grid-template-columns:repeat(6,1fr)}}
+ 
+/* PROFESSIONAL MOCK RESULT DASHBOARD */
+.result-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin:18px 0;
+}
+.result-box{
+ background:#f3f6fb;
+ border:1px solid #dce4ef;
+ border-radius:12px;
+ padding:16px;
+ text-align:center;
+}
+.result-box strong{
+ display:block;
+ font-size:25px;
+ margin-bottom:5px;
+ color:#216bc1;
+}
+.result-box span{
+ font-size:12px;
+ color:#64748b;
+}
+.performance-section{
+ margin:20px 0;
+}
+.subject-row{
+ margin:15px 0;
+}
+.subject-heading{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ font-size:13px;
+ font-weight:bold;
+ margin-bottom:6px;
+}
+.subject-track{
+ height:12px;
+ background:#e4eaf2;
+ border-radius:20px;
+ overflow:hidden;
+}
+.subject-fill{
+ height:100%;
+ border-radius:20px;
+ background:#2878d0;
+}
+.subject-fill.good{
+ background:#16845b;
+}
+.subject-fill.low{
+ background:#dc4545;
+}
+.benchmark{
+ padding:14px;
+ border-radius:10px;
+ background:#f3f6fb;
+ margin:15px 0;
+ line-height:1.5;
+}
+@media(max-width:400px){
+ .result-grid{grid-template-columns:1fr 1fr}
+ .result-box{padding:12px}
+}
+
 </style>
 </head>
 <body>
