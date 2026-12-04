@@ -104,10 +104,14 @@ footer{text-align:center;padding:22px;color:#718096;font-size:12px}
 
   <label>Subject</label>
   <select id="subject">
-   <option value="english">English</option>
-   <option value="math">Numerical Ability</option>
-   <option value="logic">Analytical Ability</option>
-   <option value="general">General Information</option>
+<option value="verbal">Verbal Ability</option>
+  <option value="numerical">Numerical Ability</option>
+  <option value="analytical">Analytical Ability</option>
+  <option value="general">General Information</option>
+  <option value="clerical">Clerical Ability</option>
+  <option value="english">English (Legacy)</option>
+  <option value="math">Math (Legacy)</option>
+  <option value="logic">Logic (Legacy)</option>
   </select>
 
   <label>Question</label>
@@ -153,12 +157,16 @@ footer{text-align:center;padding:22px;color:#718096;font-size:12px}
   </select>
 
   <label>Filter Subject</label>
-  <select id="filterSubject" onchange="renderQuestions()">
-   <option value="all">All Subjects</option>
-   <option value="english">English</option>
-   <option value="math">Numerical Ability</option>
-   <option value="logic">Analytical Ability</option>
-   <option value="general">General Information</option>
+<select id="filterSubject">
+  <option value="all">All Subjects</option>
+  <option value="verbal">Verbal Ability</option>
+  <option value="numerical">Numerical Ability</option>
+  <option value="analytical">Analytical Ability</option>
+  <option value="general">General Information</option>
+  <option value="clerical">Clerical Ability</option>
+  <option value="english">English (Legacy)</option>
+  <option value="math">Math (Legacy)</option>
+  <option value="logic">Logic (Legacy)</option>
   </select>
 
   <input id="search" placeholder="Search questions..." oninput="renderQuestions()">
@@ -416,7 +424,8 @@ function renderQuestions(){
 function validateQuestion(q){
  return q &&
   ["Professional","Subprofessional"].includes(q.level) &&
-  ["english","math","logic","general"].includes(q.subject) &&
+  ["verbal","numerical","analytical","general","clerical",
+   "english","math","logic"].includes(q.subject) &&
   typeof q.q==="string" && q.q.trim() &&
   Array.isArray(q.a) && q.a.length===4 &&
   q.a.every(x=>typeof x==="string" && x.trim()) &&
