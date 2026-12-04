@@ -583,15 +583,47 @@ function confirmSubmit(){
  if(confirm(message))submitMock(false);
 }
 
+
 function submitMock(autoSubmitted){
  if(mockFinished)return;
  mockFinished=true;
  clearInterval(mockTimer);
- mockElapsed=Math.max(0,Math.floor((Date.now()-mockStartedAt)/1000));
+
+ mockElapsed=Math.max(
+  0,
+  Math.floor((Date.now()-mockStartedAt)/1000)
+ );
 
  let correct=0;
+ let incorrect=0;
+ let unanswered=0;
+
+ const subjectStats={};
+
  mockQuestions.forEach((q,index)=>{
-  if(mockAnswers[index]===q.correct)correct++;
+  const subject=q.subject||"Other";
+
+  if(!subjectStats[subject]){
+   subjectStats[subject]={
+    total:0,
+    correct:0,
+    incorrect:0,
+    unanswered:0
+   };
+  }
+
+  subjectStats[subject].total++;
+
+  if(mockAnswers[index]===null){
+   unanswered++;
+   subjectStats[subject].unanswered++;
+  }else if(mockAnswers[index]===q.correct){
+   correct++;
+   subjectStats[subject].correct++;
+  }else{
+   incorrect++;
+   subjectStats[subject].incorrect++;
+  }
  });
 
  const total=mockQuestions.length;
@@ -600,15 +632,82 @@ function submitMock(autoSubmitted){
 
  hideAll();
  document.getElementById("mockResult").classList.remove("hidden");
- document.getElementById("mockFinalScore").textContent=correct+" / "+total;
- document.getElementById("mockPercent").textContent=percent+"%";
+
+ document.getElementById("mockFinalScore").textContent=
+  correct+" / "+total;
+
+ document.getElementById("mockPercent").textContent=
+  percent+"%";
+
+ document.getElementById("correctCount").textContent=correct;
+ document.getElementById("incorrectCount").textContent=incorrect;
+ document.getElementById("unansweredCount").textContent=unanswered;
+
+ document.getElementById("timeUsed").textContent=
+  formatDuration(mockElapsed);
+
+ document.getElementById("benchmarkResult").textContent=
+  target
+  ?"🏆 Congratulations! You reached the 80% practice benchmark."
+  :"📚 You have not reached the 80% practice benchmark yet. Keep practicing!";
+
  document.getElementById("mockRemark").textContent=
-  (target?"Practice target achieved!":"Keep practicing!")+
-  " "+(autoSubmitted?"Your time has ended. ":"")+
-  "This 80% target is a practice benchmark, not an official CSC rating.";
+  percent>=90?"Outstanding performance!":
+  percent>=80?"Excellent work! Keep it up!":
+  percent>=70?"Good effort! Continue improving!":
+  percent>=50?"Keep practicing to improve your score!":
+  "Don't give up! Review your answers and try again.";
+
  document.getElementById("mockTime").textContent=
-  "Time used: "+formatDuration(mockElapsed)+
-  " • Unanswered: "+mockAnswers.filter(a=>a===null).length;
+  (autoSubmitted?"The examination ended when time ran out. ":"")+
+  "80% is a practice benchmark, not an official CSC rating.";
+
+ const performance=document.getElementById("subjectPerformance");
+ performance.replaceChildren();
+
+ Object.entries(subjectStats).forEach(([subject,stats])=>{
+  const percentage=Math.round(stats.correct/stats.total*100);
+
+  const row=document.createElement("div");
+  row.className="subject-row";
+
+  const heading=document.createElement("div");
+  heading.className="subject-heading";
+
+  const name=document.createElement("span");
+  name.textContent=subject.charAt(0).toUpperCase()+subject.slice(1);
+
+  const score=document.createElement("span");
+  score.textContent=stats.correct+"/"+stats.total+" ("+percentage+"%)";
+
+  heading.append(name,score);
+
+  const track=document.createElement("div");
+  track.className="subject-track";
+
+  const fill=document.createElement("div");
+  fill.className="subject-fill";
+
+  if(percentage>=80)fill.classList.add("good");
+  else if(percentage<50)fill.classList.add("low");
+
+  fill.style.width=percentage+"%";
+
+  track.appendChild(fill);
+  row.append(heading,track);
+
+  const details=document.createElement("p");
+  details.className="small";
+  details.textContent=
+   "Correct: "+stats.correct+
+   " • Incorrect: "+stats.incorrect+
+   " • Unanswered: "+stats.unanswered;
+
+  row.appendChild(details);
+  performance.appendChild(row);
+ });
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function formatDuration(seconds){
