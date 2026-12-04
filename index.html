@@ -584,15 +584,16 @@ function confirmSubmit(){
 }
 
 
+
 function submitMock(autoSubmitted){
  if(mockFinished)return;
+
  mockFinished=true;
  clearInterval(mockTimer);
 
- mockElapsed=Math.max(
-  0,
-  Math.floor((Date.now()-mockStartedAt)/1000)
- );
+ mockElapsed=mockStartedAt
+  ?Math.max(0,Math.floor((Date.now()-mockStartedAt)/1000))
+  :0;
 
  let correct=0;
  let incorrect=0;
@@ -601,6 +602,7 @@ function submitMock(autoSubmitted){
  const subjectStats={};
 
  mockQuestions.forEach((q,index)=>{
+  const selected=mockAnswers[index];
   const subject=q.subject||"Other";
 
   if(!subjectStats[subject]){
@@ -614,10 +616,10 @@ function submitMock(autoSubmitted){
 
   subjectStats[subject].total++;
 
-  if(mockAnswers[index]===null){
+  if(selected===null || selected===undefined){
    unanswered++;
    subjectStats[subject].unanswered++;
-  }else if(mockAnswers[index]===q.correct){
+  }else if(Number(selected)===Number(q.correct)){
    correct++;
    subjectStats[subject].correct++;
   }else{
@@ -627,88 +629,97 @@ function submitMock(autoSubmitted){
  });
 
  const total=mockQuestions.length;
- const percent=Math.round(correct/total*100);
- const target=percent>=80;
+ const percent=total>0?Math.round(correct/total*100):0;
 
  hideAll();
+
+ const showValue=(id,value)=>{
+  const element=document.getElementById(id);
+  if(element)element.textContent=value;
+ };
+
  document.getElementById("mockResult").classList.remove("hidden");
 
- document.getElementById("mockFinalScore").textContent=
-  correct+" / "+total;
+ showValue("mockFinalScore",correct+" / "+total);
+ showValue("mockPercent",percent+"%");
+ showValue("correctCount",correct);
+ showValue("incorrectCount",incorrect);
+ showValue("unansweredCount",unanswered);
+ showValue("timeUsed",formatDuration(mockElapsed));
 
- document.getElementById("mockPercent").textContent=
-  percent+"%";
+ showValue(
+  "benchmarkResult",
+  percent>=80
+   ?"🏆 Congratulations! You reached the 80% practice benchmark."
+   :"📚 Keep practicing! Your target is 80%."
+ );
 
- document.getElementById("correctCount").textContent=correct;
- document.getElementById("incorrectCount").textContent=incorrect;
- document.getElementById("unansweredCount").textContent=unanswered;
-
- document.getElementById("timeUsed").textContent=
-  formatDuration(mockElapsed);
-
- document.getElementById("benchmarkResult").textContent=
-  target
-  ?"🏆 Congratulations! You reached the 80% practice benchmark."
-  :"📚 You have not reached the 80% practice benchmark yet. Keep practicing!";
-
- document.getElementById("mockRemark").textContent=
+ showValue(
+  "mockRemark",
   percent>=90?"Outstanding performance!":
   percent>=80?"Excellent work! Keep it up!":
   percent>=70?"Good effort! Continue improving!":
   percent>=50?"Keep practicing to improve your score!":
-  "Don't give up! Review your answers and try again.";
+  "Don't give up! Review your answers and try again."
+ );
 
- document.getElementById("mockTime").textContent=
-  (autoSubmitted?"The examination ended when time ran out. ":"")+
-  "80% is a practice benchmark, not an official CSC rating.";
+ showValue(
+  "mockTime",
+  (autoSubmitted?"Your time has ended. ":"")+
+  "80% is a practice benchmark, not an official CSC rating."
+ );
 
  const performance=document.getElementById("subjectPerformance");
- performance.replaceChildren();
 
- Object.entries(subjectStats).forEach(([subject,stats])=>{
-  const percentage=Math.round(stats.correct/stats.total*100);
+ if(performance){
+  performance.replaceChildren();
 
-  const row=document.createElement("div");
-  row.className="subject-row";
+  Object.entries(subjectStats).forEach(([subject,stats])=>{
+   const percentage=Math.round(stats.correct/stats.total*100);
 
-  const heading=document.createElement("div");
-  heading.className="subject-heading";
+   const row=document.createElement("div");
+   row.className="subject-row";
 
-  const name=document.createElement("span");
-  name.textContent=subject.charAt(0).toUpperCase()+subject.slice(1);
+   const heading=document.createElement("div");
+   heading.className="subject-heading";
 
-  const score=document.createElement("span");
-  score.textContent=stats.correct+"/"+stats.total+" ("+percentage+"%)";
+   const name=document.createElement("span");
+   name.textContent=subject;
 
-  heading.append(name,score);
+   const score=document.createElement("span");
+   score.textContent=stats.correct+"/"+stats.total+" ("+percentage+"%)";
 
-  const track=document.createElement("div");
-  track.className="subject-track";
+   heading.append(name,score);
 
-  const fill=document.createElement("div");
-  fill.className="subject-fill";
+   const track=document.createElement("div");
+   track.className="subject-track";
 
-  if(percentage>=80)fill.classList.add("good");
-  else if(percentage<50)fill.classList.add("low");
+   const fill=document.createElement("div");
+   fill.className="subject-fill";
 
-  fill.style.width=percentage+"%";
+   if(percentage>=80)fill.classList.add("good");
+   else if(percentage<50)fill.classList.add("low");
 
-  track.appendChild(fill);
-  row.append(heading,track);
+   fill.style.width=percentage+"%";
 
-  const details=document.createElement("p");
-  details.className="small";
-  details.textContent=
-   "Correct: "+stats.correct+
-   " • Incorrect: "+stats.incorrect+
-   " • Unanswered: "+stats.unanswered;
+   track.appendChild(fill);
+   row.append(heading,track);
 
-  row.appendChild(details);
-  performance.appendChild(row);
- });
+   const details=document.createElement("p");
+   details.className="small";
+   details.textContent=
+    "Correct: "+stats.correct+
+    " • Incorrect: "+stats.incorrect+
+    " • Unanswered: "+stats.unanswered;
+
+   row.appendChild(details);
+   performance.appendChild(row);
+  });
+ }
 
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 
 function formatDuration(seconds){
  const h=Math.floor(seconds/3600);
