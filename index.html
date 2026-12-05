@@ -872,7 +872,22 @@ function submitMock(autoSubmitted){
    performance.appendChild(row);
   });
  }
+  const level = document.getElementById("mockLevel").textContent
+    .replace(" Mock Examination", "");
 
+  if (typeof window.saveMockResult === "function") {
+    window.saveMockResult({
+      level,
+      totalQuestions: total,
+      correct,
+      incorrect,
+      unanswered,
+      percentage: percent,
+      durationSeconds: mockElapsed,
+      autoSubmitted,
+      subjectStats
+    });
+  }
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
