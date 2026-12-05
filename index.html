@@ -396,6 +396,7 @@ footer{text-align:center;color:#718096;font-size:12px;padding:20px}
 
  <h3>📝 Overall Assessment</h3>
  <p id="mockRemark"></p>
+ <p id="saveStatus" role="status"></p>
  <p class="small" id="mockTime"></p>
 
  <button onclick="showMockReview()">REVIEW MY ANSWERS</button>
@@ -1098,6 +1099,137 @@ onAuthStateChanged(auth, async (user) => {
     signedInArea.hidden = true;
   }
 });
+ 
+// SAVE MOCK EXAMINATION RESULT
+window.saveMockResult = async function(result) {
+  const user = auth.currentUser;
+  const status = document.getElementById("saveStatus");
+
+  if (!user) {
+    if (status) {
+      status.textContent = "Log in to save your examination result.";
+    }
+    return;
+  }
+
+  try {
+    if (status) status.textContent = "Saving examination result...";
+
+    await addDoc(
+      collection(db, "users", user.uid, "examHistory"),
+      {
+        level: result.level,
+        totalQuestions: result.totalQuestions,
+        correct: result.correct,
+        incorrect: result.incorrect,
+        unanswered: result.unanswered,
+        percentage: result.percentage,
+        durationSeconds: result.durationSeconds,
+        autoSubmitted: result.autoSubmitted,
+        subjectStats: result.subjectStats,
+        completedAt: serverTimestamp()
+      }
+    );
+
+    if (status) {
+      status.textContent = "Examination result saved successfully!";
+    }
+
+    await loadStudentHistory();
+
+  } catch (error) {
+    console.error("Saving examination result failed:", error);
+
+    if (status) {
+      status.textContent =
+        "Unable to save result. Please check your connection and Firebase rules.";
+    }
+  }
+};
+
+
+// LOAD STUDENT EXAMINATION HISTORY
+window.loadStudentHistory = async function() {
+  const user = auth.currentUser;
+  const historyList = document.getElementById("historyList");
+
+  if (!user) return;
+
+  historyList.textContent = "Loading examination history...";
+
+  try {
+    const historyQuery = query(
+      collection(db, "users", user.uid, "examHistory"),
+      orderBy("completedAt", "desc"),
+      limit(50)
+    );
+
+    const snapshot = await getDocs(historyQuery);
+
+    const records = snapshot.docs.map(item => item.data());
+
+    document.getElementById("historyAttempts").textContent =
+      records.length;
+
+    const average = records.length
+      ? records.reduce(
+          (sum, record) => sum + Number(record.percentage || 0),
+          0
+        ) / records.length
+      : 0;
+
+    document.getElementById("historyAverage").textContent =
+      average.toFixed(1) + "%";
+
+    historyList.replaceChildren();
+
+    if (records.length === 0) {
+      historyList.textContent = "No examination history yet.";
+      return;
+    }
+
+    records.forEach(record => {
+      const item = document.createElement("div");
+      item.className = "history-item";
+
+      const title = document.createElement("h4");
+      title.textContent =
+        (record.level || "CSE") + " Mock Examination";
+
+      const score = document.createElement("p");
+      score.textContent =
+        "Score: " + Number(record.percentage || 0).toFixed(1) + "%";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Correct: " + (record.correct || 0) +
+        " | Incorrect: " + (record.incorrect || 0) +
+        " | Unanswered: " + (record.unanswered || 0);
+
+      const date = document.createElement("p");
+
+      date.textContent = record.completedAt
+        ? "Completed: " + record.completedAt.toDate().toLocaleString()
+        : "Date: Processing...";
+
+      item.append(title, score, details, date);
+      historyList.appendChild(item);
+    });
+
+  } catch (error) {
+    console.error("Loading history failed:", error);
+    historyList.textContent =
+      "Unable to load examination history. Please try again.";
+  }
+};
+
+
+// REFRESH HISTORY BUTTON
+document.getElementById("refreshHistoryBtn").addEventListener(
+  "click",
+  window.loadStudentHistory
+);
+
 
 </script>
 </body>
