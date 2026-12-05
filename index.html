@@ -1021,11 +1021,14 @@ document.getElementById("registerBtn").addEventListener("click", async () => {
       displayName: name
     });
 
-    await setDoc(doc(db, "users", credential.user.uid), {
-      displayName: name,
-      email: email,
-      createdAt: serverTimestamp()
-    });
+   await setDoc(doc(db, "users", credential.user.uid), {
+  displayName: name,
+  email: email,
+  membershipTier: "free",
+  membershipStatus: "free",
+  premiumUntil: null,
+  createdAt: serverTimestamp()
+});
 
     message.textContent = "Account created successfully!";
 
@@ -1112,6 +1115,11 @@ onAuthStateChanged(auth, async (user) => {
 
     document.getElementById("studentDisplayEmail").textContent =
       user.email || "";
+
+   await setDoc(doc(db, "users", user.uid), {
+  membershipTier: "free",
+  membershipStatus: "free"
+}, { merge: true });
 
     await loadStudentHistory();
 
