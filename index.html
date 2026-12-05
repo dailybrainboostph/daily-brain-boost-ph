@@ -123,6 +123,76 @@ footer{text-align:center;color:#718096;font-size:12px;padding:20px}
 </header>
 
 <main>
+ 
+<!-- STUDENT ACCOUNT SECTION -->
+<section class="card" id="accountCard">
+  <h2>👤 Student Account</h2>
+
+  <div id="signedOutArea">
+    <p>Create an account or log in to save your examination results.</p>
+
+    <div id="registerFields">
+      <h3>Create Student Account</h3>
+      <input
+        type="text"
+        id="studentName"
+        placeholder="Full Name"
+        autocomplete="name"
+      >
+    </div>
+
+    <input
+      type="email"
+      id="studentEmail"
+      placeholder="Email Address"
+      autocomplete="email"
+    >
+
+    <input
+      type="password"
+      id="studentPassword"
+      placeholder="Password (at least 6 characters)"
+      autocomplete="current-password"
+    >
+
+    <div class="account-actions">
+      <button id="registerBtn" type="button">Register</button>
+      <button id="loginBtn" type="button">Login</button>
+    </div>
+
+    <p id="authMessage" role="status"></p>
+  </div>
+
+  <div id="signedInArea" hidden>
+    <h3>Welcome, <span id="studentDisplayName">Student</span>!</h3>
+    <p id="studentDisplayEmail"></p>
+
+    <div class="result-grid">
+      <div class="result-box">
+        <h3 id="historyAttempts">0</h3>
+        <p>Exams Completed</p>
+      </div>
+
+      <div class="result-box">
+        <h3 id="historyAverage">0%</h3>
+        <p>Average Score</p>
+      </div>
+    </div>
+
+    <h3>📚 Examination History</h3>
+    <button id="refreshHistoryBtn" type="button">
+      Refresh History
+    </button>
+
+    <div id="historyList">
+      <p>No examination history yet.</p>
+    </div>
+
+    <button id="logoutBtn" type="button">Logout</button>
+  </div>
+</section>
+<!-- END STUDENT ACCOUNT SECTION -->
+
 <section class="card" id="home">
 <h2>Welcome, Future Civil Servant!</h2>
 <p>Choose your learning mode.</p>
