@@ -1113,10 +1113,19 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("studentDisplayEmail").textContent =
       user.email || "";
 
-   await setDoc(doc(db, "users", user.uid), {
-  membershipTier: "free",
-  membershipStatus: "free"
-}, { merge: true });
+    // Check existing membership
+    const userDoc = await getDoc(doc(db, "users", user.uid));
+
+    // Set Free membership only if no membership exists
+    if (
+      !userDoc.exists() ||
+      !userDoc.data().membershipTier
+    ) {
+      await setDoc(doc(db, "users", user.uid), {
+        membershipTier: "free",
+        membershipStatus: "free"
+      }, { merge: true });
+    }
 
     await loadStudentHistory();
 
