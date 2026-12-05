@@ -278,7 +278,7 @@ footer{text-align:center;color:#718096;font-size:12px;padding:20px}
 </section>
 <!-- END STUDENT ACCOUNT SECTION -->
 
-<section class="card" id="home">
+<section class="card hidden" id="home">
 <h2>Welcome, Future Civil Servant!</h2>
 <p>Choose your learning mode.</p>
 
@@ -1093,10 +1093,15 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
 });
 
 
+
 // MONITOR STUDENT LOGIN STATUS
 onAuthStateChanged(auth, async (user) => {
   const signedOutArea = document.getElementById("signedOutArea");
   const signedInArea = document.getElementById("signedInArea");
+  const homeSection = document.getElementById("home");
+
+  // Show Welcome section only when logged in
+  homeSection.classList.toggle("hidden", !user);
 
   if (user) {
     signedOutArea.hidden = true;
@@ -1115,6 +1120,7 @@ onAuthStateChanged(auth, async (user) => {
     signedInArea.hidden = true;
   }
 });
+
  
 // SAVE MOCK EXAMINATION RESULT
 window.saveMockResult = async function(result) {
