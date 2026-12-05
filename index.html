@@ -927,5 +927,55 @@ function backToMockResult(){
  document.getElementById("mockResult").classList.remove("hidden");
 }
 </script>
+ 
+<script type="module">
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  updateProfile
+} from
+  "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  orderBy,
+  serverTimestamp,
+  limit
+} from
+  "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+// FIREBASE CONFIGURATION
+const firebaseConfig = {
+  apiKey: "AIzaSyDmxexRE-o-pZHWs-umS9UwFt5fFXDLa8TM",
+  authDomain: "daily-brain-boost-ph.firebaseapp.com",
+  projectId: "daily-brain-boost-ph",
+  storageBucket: "daily-brain-boost-ph.firebasestorage.app",
+  messagingSenderId: "34775728668",
+  appId: "1:34775728668:web:aefb6722d1ac162e8a55d9",
+  measurementId: "G-LNKEC0ZYP1"
+};
+
+// INITIALIZE FIREBASE
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+console.log("Daily Brain Boost PH Firebase connected!");
+</script>
+</body>
+</html>
+
 </body>
 </html>
