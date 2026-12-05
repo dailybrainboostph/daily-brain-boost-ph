@@ -1291,6 +1291,7 @@ document.getElementById("membershipBadge").textContent =
   membershipTier.toUpperCase();
 
     await loadStudentHistory();
+    await loadPaymentRequests();
 
   } else {
     signedOutArea.hidden = false;
@@ -1421,6 +1422,62 @@ window.loadStudentHistory = async function() {
       "Unable to load examination history. Please try again.";
   }
 };
+ window.loadPaymentRequests = async function() {
+  const user = auth.currentUser;
+  const container = document.getElementById("paymentStatusList");
+
+  if (!user || !container) return;
+
+  container.textContent = "Loading payment requests...";
+
+  try {
+    const requestsQuery = query(
+      collection(db, "users", user.uid, "paymentRequests"),
+      orderBy("submittedAt", "desc"),
+      limit(20)
+    );
+
+    const snapshot = await getDocs(requestsQuery);
+
+    container.replaceChildren();
+
+    if (snapshot.empty) {
+      container.textContent = "No payment requests yet.";
+      return;
+    }
+
+    snapshot.forEach((paymentDoc) => {
+      const payment = paymentDoc.data();
+
+      const card = document.createElement("div");
+      card.style.cssText =
+        "padding:15px;margin:10px 0;border:1px solid #ddd;border-radius:10px;";
+
+      const amount = document.createElement("p");
+      amount.textContent = "Payment: ₱" + payment.amount;
+
+      const reference = document.createElement("p");
+      reference.textContent =
+        "Reference: " + payment.gcashReference;
+
+      const status = document.createElement("strong");
+      status.textContent =
+        "Status: " + String(payment.status || "pending").toUpperCase();
+
+      card.append(amount, reference, status);
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Payment history error:", error);
+    container.textContent = "Unable to load payment requests.";
+  }
+};
+ document
+  .getElementById("refreshPaymentStatusBtn")
+  .addEventListener("click", () => {
+    window.loadPaymentRequests();
+  });
 
 
 // REFRESH HISTORY BUTTON
