@@ -973,6 +973,132 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 console.log("Daily Brain Boost PH Firebase connected!");
+ 
+// STUDENT REGISTRATION
+document.getElementById("registerBtn").addEventListener("click", async () => {
+  const name = document.getElementById("studentName").value.trim();
+  const email = document.getElementById("studentEmail").value.trim();
+  const password = document.getElementById("studentPassword").value;
+  const message = document.getElementById("authMessage");
+
+  if (!name || !email || !password) {
+    message.textContent = "Please complete all registration fields.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "Password must contain at least 6 characters.";
+    return;
+  }
+
+  try {
+    message.textContent = "Creating your account...";
+
+    const credential = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    await updateProfile(credential.user, {
+      displayName: name
+    });
+
+    await setDoc(doc(db, "users", credential.user.uid), {
+      displayName: name,
+      email: email,
+      createdAt: serverTimestamp()
+    });
+
+    message.textContent = "Account created successfully!";
+
+  } catch (error) {
+    console.error(error);
+
+    const messages = {
+      "auth/email-already-in-use": "This email is already registered. Please log in.",
+      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/weak-password": "Please choose a stronger password.",
+      "auth/network-request-failed": "Network error. Please check your internet connection."
+    };
+
+    message.textContent =
+      messages[error.code] || error.message;
+  }
+});
+
+
+// STUDENT LOGIN
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  const email = document.getElementById("studentEmail").value.trim();
+  const password = document.getElementById("studentPassword").value;
+  const message = document.getElementById("authMessage");
+
+  if (!email || !password) {
+    message.textContent = "Please enter your email and password.";
+    return;
+  }
+
+  try {
+    message.textContent = "Logging in...";
+
+    await signInWithEmailAndPassword(auth, email, password);
+
+    message.textContent = "Login successful!";
+
+  } catch (error) {
+    console.error(error);
+
+    const messages = {
+      "auth/invalid-credential": "Incorrect email or password.",
+      "auth/user-not-found": "Account not found. Please register first.",
+      "auth/wrong-password": "Incorrect password.",
+      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/too-many-requests": "Too many attempts. Please try again later."
+    };
+
+    message.textContent =
+      messages[error.code] || error.message;
+  }
+});
+
+
+// STUDENT LOGOUT
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    document.getElementById("authMessage").textContent =
+      "You have successfully logged out.";
+  } catch (error) {
+    console.error(error);
+    alert("Unable to log out. Please try again.");
+  }
+});
+
+
+// MONITOR STUDENT LOGIN STATUS
+onAuthStateChanged(auth, async (user) => {
+  const signedOutArea = document.getElementById("signedOutArea");
+  const signedInArea = document.getElementById("signedInArea");
+
+  if (user) {
+    signedOutArea.hidden = true;
+    signedInArea.hidden = false;
+
+    document.getElementById("studentDisplayName").textContent =
+      user.displayName || "Student";
+
+    document.getElementById("studentDisplayEmail").textContent =
+      user.email || "";
+
+    await loadStudentHistory();
+
+  } else {
+    signedOutArea.hidden = false;
+    signedInArea.hidden = true;
+  }
+});
+
 </script>
 </body>
 </html>
