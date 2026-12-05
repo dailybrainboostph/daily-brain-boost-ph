@@ -962,6 +962,7 @@ import {
   getFirestore,
   doc,
   setDoc,
+  getDoc,
   collection,
   addDoc,
   getDocs,
@@ -1021,15 +1022,11 @@ document.getElementById("registerBtn").addEventListener("click", async () => {
       displayName: name
     });
 
-   await setDoc(doc(db, "users", credential.user.uid), {
+ await setDoc(doc(db, "users", credential.user.uid), {
   displayName: name,
   email: email,
-  membershipTier: "free",
-  membershipStatus: "free",
-  premiumUntil: null,
   createdAt: serverTimestamp()
 });
-
     message.textContent = "Account created successfully!";
 
   } catch (error) {
