@@ -282,7 +282,42 @@ footer{text-align:center;color:#718096;font-size:12px;padding:20px}
     Please submit your payment reference number after payment.
   </p>
 </div>
+<div id="paymentForm" style="margin-top:20px;">
 
+  <h3>Submit Your Payment</h3>
+
+  <label for="gcashReference">
+    GCash Reference Number
+  </label>
+
+  <input
+    type="text"
+    id="gcashReference"
+    placeholder="Enter your reference number"
+    required
+    style="width:100%;padding:12px;margin:8px 0 15px;"
+  >
+
+  <label for="gcashPaymentDate">
+    Payment Date
+  </label>
+
+  <input
+    type="date"
+    id="gcashPaymentDate"
+    required
+    style="width:100%;padding:12px;margin:8px 0 15px;"
+  >
+
+  <p><strong>Payment Amount: ₱99</strong></p>
+
+  <button type="button" id="submitPaymentBtn">
+    Submit Payment for Verification
+  </button>
+
+  <p id="paymentMessage"></p>
+
+</div>
   <ul>
     <li>All Free membership features</li>
     <li>Exclusive Professional CSE reviewers</li>
