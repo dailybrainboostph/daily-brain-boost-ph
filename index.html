@@ -251,6 +251,10 @@ footer{text-align:center;color:#718096;font-size:12px;padding:20px}
   <div id="signedInArea" hidden>
     <h3>Welcome, <span id="studentDisplayName">Student</span>!</h3>
     <p id="studentDisplayEmail"></p>
+   <p>
+  Membership:
+  <strong id="membershipBadge">FREE</strong>
+</p>
 
     <div class="result-grid">
       <div class="result-box">
@@ -1126,6 +1130,13 @@ onAuthStateChanged(auth, async (user) => {
         membershipStatus: "free"
       }, { merge: true });
     }
+   const membershipTier =
+  userDoc.exists() && userDoc.data().membershipTier
+    ? userDoc.data().membershipTier
+    : "free";
+
+document.getElementById("membershipBadge").textContent =
+  membershipTier.toUpperCase();
 
     await loadStudentHistory();
 
