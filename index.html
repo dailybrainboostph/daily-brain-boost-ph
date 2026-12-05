@@ -1047,6 +1047,9 @@ document.getElementById("registerBtn").addEventListener("click", async () => {
  await setDoc(doc(db, "users", credential.user.uid), {
   displayName: name,
   email: email,
+  membershipTier: "free",
+  membershipStatus: "free",
+  premiumUntil: null,
   createdAt: serverTimestamp()
 });
     message.textContent = "Account created successfully!";
