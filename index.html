@@ -1067,6 +1067,64 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+ document.getElementById("submitPaymentBtn")
+  .addEventListener("click", async () => {
+
+    const user = auth.currentUser;
+
+    const reference = document
+      .getElementById("gcashReference").value.trim();
+
+    const paymentDate = document
+      .getElementById("gcashPaymentDate").value;
+
+    const message = document.getElementById("paymentMessage");
+    const button = document.getElementById("submitPaymentBtn");
+
+    if (!user) {
+      message.textContent = "Please log in first.";
+      return;
+    }
+
+    if (reference.length < 6 || reference.length > 30) {
+      message.textContent = "Enter a valid reference number.";
+      return;
+    }
+
+    if (!paymentDate) {
+      message.textContent = "Please select your payment date.";
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Submitting payment...";
+
+    try {
+      await addDoc(
+        collection(db, "users", user.uid, "paymentRequests"),
+        {
+          gcashReference: reference,
+          paymentDate: paymentDate,
+          amount: 99,
+          status: "pending",
+          submittedAt: serverTimestamp()
+        }
+      );
+
+      message.textContent =
+        "Payment submitted! Waiting for admin verification.";
+
+      document.getElementById("gcashReference").value = "";
+      document.getElementById("gcashPaymentDate").value = "";
+
+    } catch (error) {
+      console.error(error);
+      message.textContent =
+        "Unable to submit payment. Please try again.";
+    } finally {
+      button.disabled = false;
+    }
+});
 
 console.log("Daily Brain Boost PH Firebase connected!");
  
