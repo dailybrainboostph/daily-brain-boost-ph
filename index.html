@@ -114,6 +114,91 @@ footer{text-align:center;color:#718096;font-size:12px;padding:20px}
  .result-box{padding:12px}
 }
 
+/* STUDENT ACCOUNT STYLING */
+#accountCard {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+#accountCard h2 {
+  color: #172b4d;
+  margin-bottom: 12px;
+}
+
+#accountCard input {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+#accountCard input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+.account-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.account-actions button,
+#accountCard button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#accountCard button:hover {
+  opacity: 0.9;
+}
+
+#authMessage {
+  font-size: 14px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+#signedInArea {
+  margin-top: 15px;
+}
+
+#historyList {
+  margin: 15px 0;
+}
+
+.history-item {
+  background: #f1f5fb;
+  border: 1px solid #dbe4f0;
+  border-radius: 10px;
+  padding: 13px;
+  margin-bottom: 10px;
+}
+
+.history-item p {
+  margin: 5px 0;
+}
+
+@media (max-width: 480px) {
+  .account-actions {
+    flex-direction: column;
+  }
+
+  .account-actions button {
+    width: 100%;
+  }
+}
 </style>
 </head>
 <body>
