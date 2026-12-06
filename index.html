@@ -710,27 +710,12 @@ footer {
   </div>
 </nav>
  
-<div class="progress-overview">
 
-  <div class="progress-card">
-    <span>📝</span>
-    <p>Exams Completed</p>
-    <h2 id="dashboardAttempts">0</h2>
-  </div>
+<!-- MAIN DASHBOARD LAYOUT -->
+<div class="dashboard-layout">
 
-  <div class="progress-card">
-    <span>🎯</span>
-    <p>Average Score</p>
-    <h2 id="dashboardAverage">0%</h2>
-  </div>
-
-  <div class="progress-card">
-    <span>⭐</span>
-    <p>Membership</p>
-    <h2 id="dashboardMembership">FREE</h2>
-  </div>
-
-</div>
+  <!-- LEFT PANEL -->
+  <div class="dashboard-left">
 
 
 <!-- STUDENT ACCOUNT SECTION -->
@@ -883,26 +868,11 @@ footer {
 </button>
 </div>
 
-    <div class="result-grid">
-      <div class="result-box">
-        <h3 id="historyAttempts">0</h3>
-        <p>Exams Completed</p>
-      </div>
-
-      <div class="result-box">
-        <h3 id="historyAverage">0%</h3>
-        <p>Average Score</p>
-      </div>
-    </div>
-
-    <h3>📚 Examination History</h3>
-    <button id="refreshHistoryBtn" type="button">
-      Refresh History
-    </button>
-
-    <div id="historyList">
-      <p>No examination history yet.</p>
-    </div>
+   <div hidden>
+  <span id="historyAttempts">0</span>
+  <span id="historyAverage">0%</span>
+</div>
+   
 
     <button id="logoutBtn" type="button">Logout</button>
   </div>
