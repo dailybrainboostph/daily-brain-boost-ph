@@ -933,34 +933,90 @@ footer {
 
 </section>
 
+
+<!-- LEARNING MODE SELECTION -->
 <section class="card hidden" id="home">
 
-<h2>Welcome, Future Civil Servant!</h2>
-<p>Choose your learning mode.</p>
+  <h2>Welcome, Future Civil Servant! 👋</h2>
+  <p>Choose what you want to study.</p>
 
-<label>Examination Level</label>
-<select id="level">
-<option>Professional</option>
-<option>Subprofessional</option>
-</select>
+  <div class="quick-access">
 
-<label>Practice Reviewer Subject</label>
-<select id="subject">
-<option value="all">All Subjects</option>
-<option value="english">English</option>
-<option value="math">Numerical Ability</option>
-<option value="logic">Analytical Ability</option>
-<option value="general">General Information</option>
-<option value="verbal">Verbal Ability</option>
-<option value="numerical">Numerical Ability</option>
-<option value="analytical">Analytical Ability</option>
-<option value="clerical">Clerical Ability</option>
-</select>
+    <button type="button" onclick="openPracticeSetup()">
+      📚 PRACTICE REVIEWER
+    </button>
 
-<button onclick="startQuiz()">📚 START PRACTICE REVIEWER</button>
-<button class="green" onclick="startMockExam()">📝 START MOCK EXAMINATION</button>
-<p class="small">Mock examination follows the respective CSE test-proper format. It requires a complete question bank before starting.</p>
+    <button type="button" class="green" onclick="openMockSetup()">
+      📝 MOCK EXAMINATION
+    </button>
+
+  </div>
+
 </section>
+
+
+<!-- PRACTICE REVIEWER SETUP -->
+<section class="card hidden" id="practiceSetup">
+
+  <h2>📚 Practice Reviewer</h2>
+  <p>Choose your examination level and subject.</p>
+
+  <label>Examination Level</label>
+  <select id="level">
+    <option>Professional</option>
+    <option>Subprofessional</option>
+  </select>
+
+  <label>Practice Reviewer Subject</label>
+  <select id="subject">
+    <option value="all">All Subjects</option>
+    <option value="english">English</option>
+    <option value="math">Numerical Ability</option>
+    <option value="logic">Analytical Ability</option>
+    <option value="general">General Information</option>
+    <option value="verbal">Verbal Ability</option>
+    <option value="numerical">Numerical Ability</option>
+    <option value="analytical">Analytical Ability</option>
+    <option value="clerical">Clerical Ability</option>
+  </select>
+
+  <button id="startPracticeBtn" onclick="startQuiz()">
+    📚 START PRACTICE REVIEWER
+  </button>
+
+  <button type="button" onclick="goHome()">
+    ← BACK
+  </button>
+
+</section>
+
+
+<!-- MOCK EXAMINATION SETUP -->
+<section class="card hidden" id="mockSetup">
+
+  <h2>📝 Mock Examination</h2>
+  <p>Choose your examination level.</p>
+
+  <label>Examination Level</label>
+  <select id="mockLevel">
+    <option>Professional</option>
+    <option>Subprofessional</option>
+  </select>
+
+  <button id="startMockBtn" class="green" onclick="startMockExam()">
+    📝 START MOCK EXAMINATION
+  </button>
+
+  <p class="small">
+    The mock examination follows the respective CSE test-proper format.
+  </p>
+
+  <button type="button" onclick="goHome()">
+    ← BACK
+  </button>
+
+</section>
+
 
 <!-- PRACTICE REVIEWER -->
 <section class="card hidden" id="quiz">
@@ -1122,29 +1178,51 @@ async function loadQuestions(){
  }
 }
 
+
 function hideAll(){
- ["home","quiz","result","mock","mockResult","mockReview"].forEach(id=>{
+ [
+  "home",
+  "practiceSetup",
+  "mockSetup",
+  "quiz",
+  "result",
+  "mock",
+  "mockResult",
+  "mockReview"
+ ].forEach(id=>{
   document.getElementById(id).classList.add("hidden");
  });
 }
+
 
 function goHome(){
  clearInterval(mockTimer);
  hideAll();
  document.getElementById("home").classList.remove("hidden");
 }
+ 
+function openPracticeSetup(){
+ hideAll();
+ document.getElementById("practiceSetup").classList.remove("hidden");
+}
+
+function openMockSetup(){
+ hideAll();
+ document.getElementById("mockSetup").classList.remove("hidden");
+}
+
 
 // PRACTICE REVIEWER
 async function startQuiz(){
  const subject=document.getElementById("subject").value;
  const level=document.getElementById("level").value;
- const button=document.querySelector("#home button");
-
- button.disabled=true;
- button.textContent="LOADING QUESTIONS...";
- const loaded=await loadQuestions();
- button.disabled=false;
- button.textContent="📚 START PRACTICE REVIEWER";
+ 
+const button=document.getElementById("startPracticeBtn");
+button.disabled=true;
+button.textContent="LOADING QUESTIONS...";
+const loaded=await loadQuestions();
+button.disabled=false;
+button.textContent="📚 START PRACTICE REVIEWER";
 
  if(!loaded){
   alert("Unable to load questions. Check your internet connection or questions.json file.");
@@ -1246,10 +1324,10 @@ function showResult(){
 
 // MOCK EXAMINATION
 async function startMockExam(){
- const level=document.getElementById("level").value;
+const level=document.getElementById("mockLevel").value;
  const config=EXAM_CONFIG[level];
 
- const button=document.querySelector("#home button.green");
+const button=document.getElementById("startMockBtn");
  button.disabled=true;
  button.textContent="CHECKING QUESTION BANK...";
 
