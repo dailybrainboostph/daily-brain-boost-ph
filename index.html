@@ -560,6 +560,50 @@ footer {
     font-size: 13px;
   }
 }
+ 
+/* DASHBOARD WELCOME BANNER */
+.dashboard-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px 32px;
+  margin-bottom: 22px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #123d78, #2879c7);
+  color: white;
+  box-shadow: 0 8px 24px rgba(18,61,120,.16);
+}
+
+.dashboard-welcome h2 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  color: white;
+}
+
+.dashboard-welcome p {
+  margin: 0;
+  color: #e4efff;
+}
+
+.welcome-icon {
+  font-size: 48px;
+}
+
+@media(max-width:600px) {
+  .dashboard-welcome {
+    padding: 22px 18px;
+  }
+
+  .dashboard-welcome h2 {
+    font-size: 20px;
+  }
+
+  .welcome-icon {
+    font-size: 34px;
+  }
+}
+
 
 
 </style>
@@ -584,6 +628,15 @@ footer {
 
 <!-- STUDENT ACCOUNT SECTION -->
 <section class="card" id="accountCard">
+ 
+<div class="dashboard-welcome">
+  <div>
+    <h2>Welcome to Daily Brain Boost PH! 👋</h2>
+    <p>Your journey to passing the Civil Service Examination starts here.</p>
+  </div>
+  <div class="welcome-icon">📚</div>
+</div>
+
   <h2>👤 Student Account</h2>
 
   <div id="signedOutArea">
