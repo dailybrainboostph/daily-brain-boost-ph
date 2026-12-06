@@ -503,6 +503,64 @@ footer {
     margin-top: 25px;
   }
 }
+ 
+/* MODERN DASHBOARD NAVIGATION */
+.dashboard-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 24px;
+  margin-bottom: 24px;
+  background: #ffffff;
+  border: 1px solid #e5ebf3;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(22,43,77,.05);
+}
+
+.nav-brand {
+  color: #174a8b;
+  font-size: 19px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: #40516b;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.nav-links a:hover {
+  color: #216bc1;
+}
+
+@media(max-width:600px) {
+  .dashboard-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .nav-links {
+    width: 100%;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+}
+
 
 </style>
 </head>
@@ -514,6 +572,16 @@ footer {
 
 <main>
  
+<nav class="dashboard-nav">
+  <a href="#accountCard" class="nav-brand">Daily Brain Boost PH</a>
+
+  <div class="nav-links">
+    <a href="#accountCard">Dashboard</a>
+    <a href="#home">Practice Reviewer</a>
+    <a href="#home">Mock Exam</a>
+  </div>
+</nav>
+
 <!-- STUDENT ACCOUNT SECTION -->
 <section class="card" id="accountCard">
   <h2>👤 Student Account</h2>
