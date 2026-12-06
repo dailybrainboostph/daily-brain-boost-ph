@@ -650,6 +650,44 @@ footer {
   }
 }
 
+/* STUDENT PROGRESS OVERVIEW */
+.progress-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+
+.progress-card {
+  background: #ffffff;
+  border: 1px solid #e2eaf4;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(22,43,77,.05);
+}
+
+.progress-card span {
+  font-size: 27px;
+}
+
+.progress-card p {
+  color: #64748b;
+  margin: 12px 0 5px;
+  font-size: 14px;
+}
+
+.progress-card h2 {
+  color: #174a8b;
+  margin: 0;
+  font-size: 27px;
+}
+
+@media(max-width:700px) {
+  .progress-overview {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 
 </style>
@@ -671,6 +709,29 @@ footer {
     <a href="#home">Mock Exam</a>
   </div>
 </nav>
+ 
+<div class="progress-overview">
+
+  <div class="progress-card">
+    <span>📝</span>
+    <p>Exams Completed</p>
+    <h2 id="dashboardAttempts">0</h2>
+  </div>
+
+  <div class="progress-card">
+    <span>🎯</span>
+    <p>Average Score</p>
+    <h2 id="dashboardAverage">0%</h2>
+  </div>
+
+  <div class="progress-card">
+    <span>⭐</span>
+    <p>Membership</p>
+    <h2 id="dashboardMembership">FREE</h2>
+  </div>
+
+</div>
+
 
 <!-- STUDENT ACCOUNT SECTION -->
 <section class="card" id="accountCard">
@@ -1788,6 +1849,8 @@ onAuthStateChanged(auth, async (user) => {
         expiryDate.getTime() > Date.now();
 
       membershipBadge.textContent = isPremium ? "PREMIUM" : "FREE";
+     document.getElementById("dashboardMembership").textContent =
+  isPremium ? "PREMIUM" : "FREE";
 
     } catch (error) {
       console.error("Membership check failed:", error);
@@ -1800,6 +1863,9 @@ onAuthStateChanged(auth, async (user) => {
   } else {
     signedOutArea.hidden = false;
     signedInArea.hidden = true;
+    document.getElementById("dashboardAttempts").textContent = "0";
+    document.getElementById("dashboardAverage").textContent = "0%";
+    document.getElementById("dashboardMembership").textContent = "FREE";
   }
 });
 
@@ -1871,8 +1937,11 @@ window.loadStudentHistory = async function() {
 
     const records = snapshot.docs.map(item => item.data());
 
-    document.getElementById("historyAttempts").textContent =
-      records.length;
+ document.getElementById("historyAttempts").textContent =
+  records.length;
+
+document.getElementById("dashboardAttempts").textContent =
+  records.length;
 
     const average = records.length
       ? records.reduce(
@@ -1881,8 +1950,13 @@ window.loadStudentHistory = async function() {
         ) / records.length
       : 0;
 
-    document.getElementById("historyAverage").textContent =
-      average.toFixed(1) + "%";
+    
+document.getElementById("historyAverage").textContent =
+  average.toFixed(1) + "%";
+
+document.getElementById("dashboardAverage").textContent =
+  average.toFixed(1) + "%";
+
 
     historyList.replaceChildren();
 
