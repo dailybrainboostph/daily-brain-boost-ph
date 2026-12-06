@@ -46,7 +46,7 @@ footer{text-align:center;color:#718096;font-size:12px;padding:20px}
 .review-item.wrong{border-left:5px solid #dc4545}
 .review-item p{line-height:1.5}
 @media(max-width:450px){.navigator{grid-template-columns:repeat(6,1fr)}}
- 
+
 /* PROFESSIONAL MOCK RESULT DASHBOARD */
 .result-grid{
  display:grid;
@@ -199,7 +199,7 @@ footer{text-align:center;color:#718096;font-size:12px;padding:20px}
     width: 100%;
   }
 }
- 
+
 /* =================================
    DAILY BRAIN BOOST PH - NEW DESIGN
 ================================= */
@@ -503,7 +503,7 @@ footer {
     margin-top: 25px;
   }
 }
- 
+
 /* MODERN DASHBOARD NAVIGATION */
 .dashboard-nav {
   display: flex;
@@ -560,7 +560,7 @@ footer {
     font-size: 13px;
   }
 }
- 
+
 /* DASHBOARD WELCOME BANNER */
 .dashboard-welcome {
   display: flex;
@@ -688,8 +688,90 @@ footer {
   }
 }
 
+/* TWO-COLUMN STUDENT DASHBOARD - STYLE 1: MODERN LIGHT BLUE */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 22px;
+  align-items: start;
+  margin: 22px 0 28px;
+}
 
+.dashboard-left,
+.dashboard-right {
+  min-width: 0;
+}
 
+.dashboard-left #accountCard,
+.dashboard-right .card {
+  margin-bottom: 0;
+}
+
+.dashboard-right {
+  display: grid;
+  gap: 20px;
+}
+
+.dashboard-right .progress-overview {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 0;
+}
+
+.dashboard-right .progress-card {
+  min-width: 0;
+  padding: 15px 10px;
+  text-align: center;
+}
+
+.dashboard-right .progress-card span {
+  font-size: 23px;
+}
+
+.dashboard-right .progress-card p {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.dashboard-right .progress-card h2 {
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+
+.history-panel #historyList {
+  max-height: 560px;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+@media (max-width: 850px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-right {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-right .progress-overview {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .dashboard-right .progress-card {
+    padding: 12px 7px;
+  }
+
+  .dashboard-right .progress-card p {
+    font-size: 11px;
+  }
+
+  .dashboard-right .progress-card h2 {
+    font-size: 20px;
+  }
+}
 </style>
 </head>
 <body>
@@ -699,7 +781,7 @@ footer {
 </header>
 
 <main>
- 
+
 <nav class="dashboard-nav">
   <a href="#accountCard" class="nav-brand">Daily Brain Boost PH</a>
 
@@ -709,18 +791,17 @@ footer {
     <a href="#home">Mock Exam</a>
   </div>
 </nav>
- 
 
 <!-- MAIN DASHBOARD LAYOUT -->
-<div class="dashboard-layout">
 
-  <!-- LEFT PANEL -->
+ <div class="dashboard-layout">
+
+  <!-- LEFT PANEL: STUDENT ACCOUNT -->
   <div class="dashboard-left">
-
 
 <!-- STUDENT ACCOUNT SECTION -->
 <section class="card" id="accountCard">
- 
+
 <div class="dashboard-welcome">
   <div>
     <h2>Welcome to Daily Brain Boost PH! 👋</h2>
@@ -872,13 +953,56 @@ footer {
   <span id="historyAttempts">0</span>
   <span id="historyAverage">0%</span>
 </div>
-   
+
 
     <button id="logoutBtn" type="button">Logout</button>
   </div>
 
 </section>
 <!-- END STUDENT ACCOUNT SECTION -->
+
+  </div>
+  <!-- END LEFT PANEL -->
+
+  <!-- RIGHT PANEL: PROGRESS AND EXAMINATION HISTORY -->
+  <div class="dashboard-right">
+
+    <section class="card progress-panel">
+      <h2>📊 My Progress</h2>
+      <div class="progress-overview">
+        <div class="progress-card">
+          <span>📝</span>
+          <p>Exams Completed</p>
+          <h2 id="dashboardAttempts">0</h2>
+        </div>
+
+        <div class="progress-card">
+          <span>🎯</span>
+          <p>Average Score</p>
+          <h2 id="dashboardAverage">0%</h2>
+        </div>
+
+        <div class="progress-card">
+          <span>⭐</span>
+          <p>Membership</p>
+          <h2 id="dashboardMembership">FREE</h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="card history-panel">
+      <h2>📚 Examination History</h2>
+      <button id="refreshHistoryBtn" type="button">Refresh History</button>
+      <div id="historyList">
+        <p>No examination history yet.</p>
+      </div>
+    </section>
+
+  </div>
+  <!-- END RIGHT PANEL -->
+
+</div>
+<!-- END MAIN DASHBOARD LAYOUT -->
 
 <!-- QUICK ACCESS DASHBOARD -->
 <section class="quick-access">
@@ -1018,7 +1142,7 @@ footer {
 <section class="card hidden" id="mock">
 <div class="exam-top">
 <div>
-<strong id="mockLevel"></strong>
+<strong id="mockLevelTitle"></strong>
 <p class="small" id="mockDetails"></p>
 </div>
 <div class="timer" id="timer">00:00:00</div>
@@ -1087,7 +1211,6 @@ footer {
 
  <button onclick="showMockReview()">REVIEW MY ANSWERS</button>
  <button class="gray" onclick="goHome()">BACK TO HOME</button>
-</section>
 </section>
 
 <!-- ANSWER REVIEW -->
@@ -1174,7 +1297,7 @@ function goHome(){
  hideAll();
  document.getElementById("home").classList.remove("hidden");
 }
- 
+
 
 
 function openPracticeSetup(){
@@ -1204,7 +1327,7 @@ function openMockSetup(){
 async function startQuiz(){
  const subject=document.getElementById("subject").value;
  const level=document.getElementById("level").value;
- 
+
 const button=document.getElementById("startPracticeBtn");
 button.disabled=true;
 button.textContent="LOADING QUESTIONS...";
@@ -1360,7 +1483,7 @@ const button=document.getElementById("startMockBtn");
 
  hideAll();
  document.getElementById("mock").classList.remove("hidden");
- document.getElementById("mockLevel").textContent=level+" Mock Examination";
+ document.getElementById("mockLevelTitle").textContent=level+" Mock Examination";
  document.getElementById("mockDetails").textContent=
   config.count+" questions • "+config.minutes+" minutes";
  renderMockQuestion();
@@ -1460,8 +1583,6 @@ function confirmSubmit(){
   "Are you sure you want to submit your examination?";
  if(confirm(message))submitMock(false);
 }
-
-
 
 function submitMock(autoSubmitted){
  if(mockFinished)return;
@@ -1594,7 +1715,7 @@ function submitMock(autoSubmitted){
    performance.appendChild(row);
   });
  }
-  const level = document.getElementById("mockLevel").textContent
+  const level = document.getElementById("mockLevelTitle").textContent
     .replace(" Mock Examination", "");
 
   if (typeof window.saveMockResult === "function") {
@@ -1665,8 +1786,8 @@ function backToMockResult(){
  document.getElementById("mockResult").classList.remove("hidden");
 }
 </script>
- 
-<script type="module">
+
+ <script type="module">
 import { initializeApp } from
   "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
@@ -1711,7 +1832,8 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
- document.getElementById("submitPaymentBtn")
+
+document.getElementById("submitPaymentBtn")
   .addEventListener("click", async () => {
 
     const user = auth.currentUser;
@@ -1771,7 +1893,7 @@ const db = getFirestore(app);
 });
 
 console.log("Daily Brain Boost PH Firebase connected!");
- 
+
 // STUDENT REGISTRATION
 document.getElementById("registerBtn").addEventListener("click", async () => {
   const name = document.getElementById("studentName").value.trim();
@@ -1802,14 +1924,15 @@ document.getElementById("registerBtn").addEventListener("click", async () => {
       displayName: name
     });
 
- await setDoc(doc(db, "users", credential.user.uid), {
-  displayName: name,
-  email: email,
-  membershipTier: "free",
-  membershipStatus: "free",
-  premiumUntil: null,
-  createdAt: serverTimestamp()
-});
+    await setDoc(doc(db, "users", credential.user.uid), {
+      displayName: name,
+      email: email,
+      membershipTier: "free",
+      membershipStatus: "free",
+      premiumUntil: null,
+      createdAt: serverTimestamp()
+    });
+
     message.textContent = "Account created successfully!";
 
   } catch (error) {
@@ -1876,9 +1999,7 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
 });
 
 
-
 // MONITOR STUDENT LOGIN STATUS
-
 onAuthStateChanged(auth, async (user) => {
   const signedOutArea = document.getElementById("signedOutArea");
   const signedInArea = document.getElementById("signedInArea");
@@ -1915,8 +2036,9 @@ onAuthStateChanged(auth, async (user) => {
         expiryDate.getTime() > Date.now();
 
       membershipBadge.textContent = isPremium ? "PREMIUM" : "FREE";
-     document.getElementById("dashboardMembership").textContent =
-  isPremium ? "PREMIUM" : "FREE";
+
+      document.getElementById("dashboardMembership").textContent =
+        isPremium ? "PREMIUM" : "FREE";
 
     } catch (error) {
       console.error("Membership check failed:", error);
@@ -1929,11 +2051,13 @@ onAuthStateChanged(auth, async (user) => {
   } else {
     signedOutArea.hidden = false;
     signedInArea.hidden = true;
+
     document.getElementById("dashboardAttempts").textContent = "0";
     document.getElementById("dashboardAverage").textContent = "0%";
     document.getElementById("dashboardMembership").textContent = "FREE";
   }
 });
+
 
 // SAVE MOCK EXAMINATION RESULT
 window.saveMockResult = async function(result) {
@@ -2003,11 +2127,11 @@ window.loadStudentHistory = async function() {
 
     const records = snapshot.docs.map(item => item.data());
 
- document.getElementById("historyAttempts").textContent =
-  records.length;
+    document.getElementById("historyAttempts").textContent =
+      records.length;
 
-document.getElementById("dashboardAttempts").textContent =
-  records.length;
+    document.getElementById("dashboardAttempts").textContent =
+      records.length;
 
     const average = records.length
       ? records.reduce(
@@ -2016,13 +2140,11 @@ document.getElementById("dashboardAttempts").textContent =
         ) / records.length
       : 0;
 
-    
-document.getElementById("historyAverage").textContent =
-  average.toFixed(1) + "%";
+    document.getElementById("historyAverage").textContent =
+      average.toFixed(1) + "%";
 
-document.getElementById("dashboardAverage").textContent =
-  average.toFixed(1) + "%";
-
+    document.getElementById("dashboardAverage").textContent =
+      average.toFixed(1) + "%";
 
     historyList.replaceChildren();
 
@@ -2065,7 +2187,9 @@ document.getElementById("dashboardAverage").textContent =
       "Unable to load examination history. Please try again.";
   }
 };
- window.loadPaymentRequests = async function() {
+
+
+window.loadPaymentRequests = async function() {
   const user = auth.currentUser;
   const container = document.getElementById("paymentStatusList");
 
@@ -2116,7 +2240,9 @@ document.getElementById("dashboardAverage").textContent =
     container.textContent = "Unable to load payment requests.";
   }
 };
- document
+
+
+document
   .getElementById("refreshPaymentStatusBtn")
   .addEventListener("click", () => {
     window.loadPaymentRequests();
@@ -2129,10 +2255,6 @@ document.getElementById("refreshHistoryBtn").addEventListener(
   window.loadStudentHistory
 );
 
-
 </script>
-</body>
-</html>
-
 </body>
 </html>
