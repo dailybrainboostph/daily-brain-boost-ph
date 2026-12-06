@@ -913,17 +913,21 @@ footer {
 <!-- QUICK ACCESS DASHBOARD -->
 <section class="quick-access">
 
-  <a href="#home" class="quick-card">
-    <span>📚</span>
-    <h3>Practice Reviewer</h3>
-    <p>Practice questions by subject and examination level.</p>
-  </a>
 
-  <a href="#home" class="quick-card">
-    <span>📝</span>
-    <h3>Mock Examination</h3>
-    <p>Simulate the actual Civil Service Examination.</p>
-  </a>
+<a href="#" class="quick-card"
+   onclick="openPracticeSetup(); return false;">
+  <span>📚</span>
+  <h3>Practice Reviewer</h3>
+  <p>Practice questions by subject and examination level.</p>
+</a>
+
+<a href="#" class="quick-card"
+   onclick="openMockSetup(); return false;">
+  <span>📝</span>
+  <h3>Mock Examination</h3>
+  <p>Simulate the actual Civil Service Examination.</p>
+</a>
+
 
   <a href="#accountCard" class="quick-card">
     <span>⭐</span>
@@ -1201,15 +1205,27 @@ function goHome(){
  document.getElementById("home").classList.remove("hidden");
 }
  
+
 function openPracticeSetup(){
+ if(!auth.currentUser){
+  alert("Please log in first to access the Practice Reviewer.");
+  return;
+ }
+
  hideAll();
  document.getElementById("practiceSetup").classList.remove("hidden");
 }
 
 function openMockSetup(){
+ if(!auth.currentUser){
+  alert("Please log in first to access the Mock Examination.");
+  return;
+ }
+
  hideAll();
  document.getElementById("mockSetup").classList.remove("hidden");
 }
+
 
 
 // PRACTICE REVIEWER
