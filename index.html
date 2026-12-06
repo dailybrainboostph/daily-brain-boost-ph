@@ -1254,12 +1254,13 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
 
 
 // MONITOR STUDENT LOGIN STATUS
+
 onAuthStateChanged(auth, async (user) => {
   const signedOutArea = document.getElementById("signedOutArea");
   const signedInArea = document.getElementById("signedInArea");
   const homeSection = document.getElementById("home");
+  const membershipBadge = document.getElementById("membershipBadge");
 
-  // Show Welcome section only when logged in
   homeSection.classList.toggle("hidden", !user);
 
   if (user) {
@@ -1272,26 +1273,29 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("studentDisplayEmail").textContent =
       user.email || "";
 
-    // Check existing membership
-    const userDoc = await getDoc(doc(db, "users", user.uid));
+    try {
+      const userDoc = await getDoc(doc(db, "users", user.uid));
+      const data = userDoc.exists() ? userDoc.data() : {};
 
-    // Set Free membership only if no membership exists
-    if (
-      !userDoc.exists() ||
-      !userDoc.data().membershipTier
-    ) {
-      await setDoc(doc(db, "users", user.uid), {
-        membershipTier: "free",
-        membershipStatus: "free"
-      }, { merge: true });
+      const premiumUntil = data.premiumUntil;
+
+      const expiryDate =
+        premiumUntil && typeof premiumUntil.toDate === "function"
+          ? premiumUntil.toDate()
+          : null;
+
+      const isPremium =
+        data.membershipTier === "premium" &&
+        data.membershipStatus === "active" &&
+        expiryDate &&
+        expiryDate.getTime() > Date.now();
+
+      membershipBadge.textContent = isPremium ? "PREMIUM" : "FREE";
+
+    } catch (error) {
+      console.error("Membership check failed:", error);
+      membershipBadge.textContent = "UNAVAILABLE";
     }
-   const membershipTier =
-  userDoc.exists() && userDoc.data().membershipTier
-    ? userDoc.data().membershipTier
-    : "free";
-
-document.getElementById("membershipBadge").textContent =
-  membershipTier.toUpperCase();
 
     await loadStudentHistory();
     await loadPaymentRequests();
@@ -1302,7 +1306,6 @@ document.getElementById("membershipBadge").textContent =
   }
 });
 
- 
 // SAVE MOCK EXAMINATION RESULT
 window.saveMockResult = async function(result) {
   const user = auth.currentUser;
