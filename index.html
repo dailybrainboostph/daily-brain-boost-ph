@@ -1206,8 +1206,9 @@ function goHome(){
 }
  
 
+
 function openPracticeSetup(){
- if(!auth.currentUser){
+ if(document.getElementById("signedInArea").hidden){
   alert("Please log in first to access the Practice Reviewer.");
   return;
  }
@@ -1217,7 +1218,7 @@ function openPracticeSetup(){
 }
 
 function openMockSetup(){
- if(!auth.currentUser){
+ if(document.getElementById("signedInArea").hidden){
   alert("Please log in first to access the Mock Examination.");
   return;
  }
@@ -1225,6 +1226,7 @@ function openMockSetup(){
  hideAll();
  document.getElementById("mockSetup").classList.remove("hidden");
 }
+
 
 
 
