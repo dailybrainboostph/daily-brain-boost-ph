@@ -794,7 +794,7 @@ footer {
 
 <!-- MAIN DASHBOARD LAYOUT -->
 
- <div class="dashboard-layout">
+ <div class="dashboard-layout" id="mainDashboardLayout">
 
   <!-- LEFT PANEL: STUDENT ACCOUNT -->
   <div class="dashboard-left">
@@ -854,100 +854,19 @@ footer {
   Membership:
   <strong id="membershipBadge">FREE</strong>
 </p>
-   <div class="card" id="premiumCard">
-  <h3>⭐ Upgrade to Premium</h3>
+
+<div class="premium-mini-card">
+  <h3>⭐ Premium Membership</h3>
 
   <p>Unlock exclusive CSE reviewers and additional learning materials.</p>
 
   <h2>₱99 / month</h2>
-    <div style="text-align:center; margin:20px 0;">
-  <h3>Pay via GCash</h3>
 
-  <img
-    src="./gcash-qr.webp.jpg"
-    alt="Daily Brain Boost PH GCash QR Code"
-    style="
-      width:100%;
-      max-width:280px;
-      display:block;
-      margin:15px auto;
-      border-radius:12px;
-    "
-  />
-
-  <p><strong>Account Name: DLBrainBPH</strong></p>
-  <p>Scan the QR code to pay ₱99.</p>
-  <p style="color:#64748b;font-size:13px;">
-    Please submit your payment reference number after payment.
-  </p>
-</div>
-<div id="paymentForm" style="margin-top:20px;">
-
-  <h3>Submit Your Payment</h3>
-
-  <label for="gcashReference">
-    GCash Reference Number
-  </label>
-
-  <input
-    type="text"
-    id="gcashReference"
-    placeholder="Enter your reference number"
-    required
-    style="width:100%;padding:12px;margin:8px 0 15px;"
-  >
-
-  <label for="gcashPaymentDate">
-    Payment Date
-  </label>
-
-  <input
-    type="date"
-    id="gcashPaymentDate"
-    required
-    style="width:100%;padding:12px;margin:8px 0 15px;"
-  >
-
-  <p><strong>Payment Amount: ₱99</strong></p>
-
-  <button type="button" id="submitPaymentBtn">
-    Submit Payment for Verification
+  <button type="button" onclick="showPremiumPage()">
+    VIEW PREMIUM MEMBERSHIP
   </button>
-
-  <p id="paymentMessage"></p>
- <div id="paymentStatusSection" style="margin-top:25px;">
-
-  <h3>My Payment Requests</h3>
-
-  <p style="color:#64748b;font-size:14px;">
-    Check the status of your Premium membership payments.
-  </p>
-
-  <div id="paymentStatusList">
-    <p>No payment requests yet.</p>
-  </div>
-
-  <button type="button" id="refreshPaymentStatusBtn">
-    Refresh Payment Status
-  </button>
-
 </div>
 
-</div>
-  <ul>
-    <li>All Free membership features</li>
-    <li>Exclusive Professional CSE reviewers</li>
-    <li>Additional practice questions</li>
-    <li>Premium study materials</li>
-  </ul>
-
-<button
-  type="button"
-  onclick="document.getElementById('paymentForm').scrollIntoView({behavior:'smooth'});"
->
-  Upgrade to Premium
-</button>
-</div>
 
    <div hidden>
   <span id="historyAttempts">0</span>
@@ -1004,8 +923,99 @@ footer {
 </div>
 <!-- END MAIN DASHBOARD LAYOUT -->
 
+<!-- SEPARATE PREMIUM MEMBERSHIP PAGE -->
+<section class="card hidden" id="premiumPage">
+
+  <h2>⭐ Premium Membership</h2>
+  <p>Unlock exclusive CSE reviewers and additional learning materials.</p>
+
+  <h2>₱99 / month</h2>
+
+  <div style="text-align:center; margin:20px 0;">
+    <h3>Pay via GCash</h3>
+
+    <img
+      src="./gcash-qr.webp.jpg"
+      alt="Daily Brain Boost PH GCash QR Code"
+      style="
+        width:100%;
+        max-width:280px;
+        display:block;
+        margin:15px auto;
+        border-radius:12px;
+      "
+    >
+
+    <p><strong>Account Name: DLBrainBPH</strong></p>
+    <p>Scan the QR code to pay ₱99.</p>
+    <p style="color:#64748b;font-size:13px;">
+      Please submit your payment reference number after payment.
+    </p>
+  </div>
+
+  <div id="paymentForm" style="margin-top:20px;">
+
+    <h3>Submit Your Payment</h3>
+
+    <label for="gcashReference">GCash Reference Number</label>
+    <input
+      type="text"
+      id="gcashReference"
+      placeholder="Enter your reference number"
+      required
+      style="width:100%;padding:12px;margin:8px 0 15px;"
+    >
+
+    <label for="gcashPaymentDate">Payment Date</label>
+    <input
+      type="date"
+      id="gcashPaymentDate"
+      required
+      style="width:100%;padding:12px;margin:8px 0 15px;"
+    >
+
+    <p><strong>Payment Amount: ₱99</strong></p>
+
+    <button type="button" id="submitPaymentBtn">
+      Submit Payment for Verification
+    </button>
+
+    <p id="paymentMessage"></p>
+
+    <div id="paymentStatusSection" style="margin-top:25px;">
+      <h3>My Payment Requests</h3>
+      <p style="color:#64748b;font-size:14px;">
+        Check the status of your Premium membership payments.
+      </p>
+
+      <div id="paymentStatusList">
+        <p>No payment requests yet.</p>
+      </div>
+
+      <button type="button" id="refreshPaymentStatusBtn">
+        Refresh Payment Status
+      </button>
+    </div>
+
+  </div>
+
+  <h3>⭐ Premium Benefits</h3>
+  <ul>
+    <li>All Free membership features</li>
+    <li>Exclusive Professional CSE reviewers</li>
+    <li>Additional practice questions</li>
+    <li>Premium study materials</li>
+  </ul>
+
+  <button type="button" onclick="backToDashboard()">
+    ← BACK TO DASHBOARD
+  </button>
+
+</section>
+<!-- END PREMIUM MEMBERSHIP PAGE -->
+
 <!-- QUICK ACCESS DASHBOARD -->
-<section class="quick-access">
+<section class="quick-access" id="quickAccessSection">
 
 
 <a href="#" class="quick-card"
@@ -1276,6 +1286,7 @@ async function loadQuestions(){
 }
 
 
+
 function hideAll(){
  [
   "home",
@@ -1285,13 +1296,35 @@ function hideAll(){
   "result",
   "mock",
   "mockResult",
-  "mockReview"
+  "mockReview",
+  "premiumPage"
  ].forEach(id=>{
-  document.getElementById(id).classList.add("hidden");
+  const section = document.getElementById(id);
+  if(section){
+   section.classList.add("hidden");
+  }
  });
 }
+function showPremiumPage(){
+  if(document.getElementById("signedInArea").hidden){
+    alert("Please log in first to access Premium Membership.");
+    return;
+  }
 
+  hideAll();
 
+  document.getElementById("mainDashboardLayout").hidden = true;
+  document.getElementById("quickAccessSection").hidden = true;
+
+  document.getElementById("premiumPage").classList.remove("hidden");
+}
+
+function backToDashboard(){
+  document.getElementById("premiumPage").classList.add("hidden");
+
+  document.getElementById("mainDashboardLayout").hidden = false;
+  document.getElementById("quickAccessSection").hidden = false;
+}
 function goHome(){
  clearInterval(mockTimer);
  hideAll();
