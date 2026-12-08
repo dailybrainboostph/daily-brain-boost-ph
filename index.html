@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -712,6 +711,34 @@ footer {
   gap: 20px;
 }
 
+.learning-mode-panel h2 {
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+
+.learning-mode-panel > p {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+.learning-mode-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.learning-mode-buttons button {
+  margin-top: 0;
+  min-height: 54px;
+}
+
+@media (max-width: 600px) {
+  .learning-mode-buttons {
+    grid-template-columns: 1fr;
+  }
+}
+
 .dashboard-right .progress-overview {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
@@ -883,8 +910,24 @@ footer {
   </div>
   <!-- END LEFT PANEL -->
 
-  <!-- RIGHT PANEL: PROGRESS AND EXAMINATION HISTORY -->
+  <!-- RIGHT PANEL: LEARNING MODE, PROGRESS AND EXAMINATION HISTORY -->
   <div class="dashboard-right">
+
+    <!-- LEARNING MODE SELECTION -->
+    <section class="card learning-mode-panel hidden" id="home">
+      <h2>Welcome, Future Civil Servant! 👋</h2>
+      <p>Choose what you want to study.</p>
+
+      <div class="learning-mode-buttons">
+        <button type="button" onclick="openPracticeSetup()">
+          📚 PRACTICE REVIEWER
+        </button>
+
+        <button type="button" class="green" onclick="openMockSetup()">
+          📝 MOCK EXAMINATION
+        </button>
+      </div>
+    </section>
 
     <section class="card progress-panel">
       <h2>📊 My Progress</h2>
@@ -1038,27 +1081,6 @@ footer {
     <h3>Membership</h3>
     <p>View your account and Premium membership.</p>
   </a>
-
-</section>
-
-
-<!-- LEARNING MODE SELECTION -->
-<section class="card hidden" id="home">
-
-  <h2>Welcome, Future Civil Servant! 👋</h2>
-  <p>Choose what you want to study.</p>
-
-  <div class="quick-access">
-
-    <button type="button" onclick="openPracticeSetup()">
-      📚 PRACTICE REVIEWER
-    </button>
-
-    <button type="button" class="green" onclick="openMockSetup()">
-      📝 MOCK EXAMINATION
-    </button>
-
-  </div>
 
 </section>
 
@@ -1324,6 +1346,8 @@ function backToDashboard(){
 
   document.getElementById("mainDashboardLayout").hidden = false;
   document.getElementById("quickAccessSection").hidden = false;
+
+  document.getElementById("home").classList.remove("hidden");
 }
 function goHome(){
  clearInterval(mockTimer);
@@ -1713,7 +1737,7 @@ function submitMock(autoSubmitted){
    row.className="subject-row";
 
    const heading=document.createElement("div");
-   heading.className="subject-heading";
+      heading.className="subject-heading";
 
    const name=document.createElement("span");
    name.textContent=subject;
