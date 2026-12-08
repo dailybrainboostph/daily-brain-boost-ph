@@ -1349,32 +1349,55 @@ function backToDashboard(){
 
   document.getElementById("home").classList.remove("hidden");
 }
+
 function goHome(){
- clearInterval(mockTimer);
- hideAll();
- document.getElementById("home").classList.remove("hidden");
+  clearInterval(mockTimer);
+  hideAll();
+
+  // Show dashboard again
+  document.getElementById("mainDashboardLayout").hidden = false;
+  document.getElementById("quickAccessSection").hidden = false;
+
+  // Show learning mode selection
+  document.getElementById("home").classList.remove("hidden");
+
+  window.scrollTo({top: 0, behavior: "smooth"});
 }
 
-
-
 function openPracticeSetup(){
- if(document.getElementById("signedInArea").hidden){
-  alert("Please log in first to access the Practice Reviewer.");
-  return;
- }
+  if(document.getElementById("signedInArea").hidden){
+    alert("Please log in first to access the Practice Reviewer.");
+    return;
+  }
 
- hideAll();
- document.getElementById("practiceSetup").classList.remove("hidden");
+  hideAll();
+
+  // Hide dashboard
+  document.getElementById("mainDashboardLayout").hidden = true;
+  document.getElementById("quickAccessSection").hidden = true;
+
+  // Show Practice Reviewer only
+  document.getElementById("practiceSetup").classList.remove("hidden");
+
+  window.scrollTo({top: 0, behavior: "smooth"});
 }
 
 function openMockSetup(){
- if(document.getElementById("signedInArea").hidden){
-  alert("Please log in first to access the Mock Examination.");
-  return;
- }
+  if(document.getElementById("signedInArea").hidden){
+    alert("Please log in first to access the Mock Examination.");
+    return;
+  }
 
- hideAll();
- document.getElementById("mockSetup").classList.remove("hidden");
+  hideAll();
+
+  // Hide dashboard
+  document.getElementById("mainDashboardLayout").hidden = true;
+  document.getElementById("quickAccessSection").hidden = true;
+
+  // Show Mock Examination only
+  document.getElementById("mockSetup").classList.remove("hidden");
+
+  window.scrollTo({top: 0, behavior: "smooth"});
 }
 
 
