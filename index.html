@@ -1108,7 +1108,7 @@ footer {
 <section class="card hidden" id="practiceSetup">
 
   <h2>📚 Practice Reviewer</h2>
-  <p>Choose your examination level and subject.</p>
+  <p>Choose your examination level, subject, difficulty, and number of questions.</p>
 
   <label>Examination Level</label>
   <select id="level">
@@ -1125,6 +1125,21 @@ footer {
     <option value="general">General Information</option>
     <option value="clerical">Clerical Ability</option>
   </select>
+
+  <label>Difficulty</label>
+  <select id="practiceDifficulty">
+    <option value="Easy">Easy</option>
+    <option value="Medium" selected>Medium</option>
+    <option value="Hard">Hard</option>
+  </select>
+
+  <label>Number of Questions</label>
+  <select id="practiceCount">
+    <option value="20">20 Questions</option>
+    <option value="30">30 Questions</option>
+    <option value="50">50 Questions</option>
+  </select>
+  <p class="small">Questions are randomly selected from your chosen level, subject, and difficulty.</p>
 
   <button id="startPracticeBtn" onclick="startQuiz()">
     📚 START PRACTICE REVIEWER
@@ -1439,35 +1454,34 @@ function openMockSetup(){
 async function startQuiz(){
  const subject=document.getElementById("subject").value;
  const level=document.getElementById("level").value;
-
-const button=document.getElementById("startPracticeBtn");
-button.disabled=true;
-button.textContent="LOADING QUESTIONS...";
-const loaded=await loadQuestions();
-button.disabled=false;
-button.textContent="📚 START PRACTICE REVIEWER";
-
+ const difficulty=document.getElementById("practiceDifficulty").value;
+ const requestedCount=Number(document.getElementById("practiceCount").value);
+ const button=document.getElementById("startPracticeBtn");
+ button.disabled=true;
+ button.textContent="LOADING QUESTIONS...";
+ const loaded=await loadQuestions();
+ button.disabled=false;
+ button.textContent="📚 START PRACTICE REVIEWER";
  if(!loaded){
   alert("Unable to load questions. Check your internet connection or questions.json file.");
   return;
  }
-
- quizQuestions=questions.filter(q=>
+ const available=questions.filter(q=>
   q.level.toLowerCase()===level.toLowerCase()&&
-  (subject==="all"||q.subject.toLowerCase()===subject)
+  (subject==="all"||q.subject.toLowerCase()===subject)&&
+  (q.difficulty||"Medium").toLowerCase()===difficulty.toLowerCase()
  );
-
- if(quizQuestions.length===0){
-  alert("No questions available for "+level+" - "+subject+". Add questions in Admin and upload the updated questions.json.");
+ if(available.length<requestedCount){
+  alert("Only "+available.length+" questions are available for this selection. Please choose a smaller number or another subject/difficulty.");
   return;
  }
-
- quizQuestions=shuffle(quizQuestions);
+ quizQuestions=shuffle(available).slice(0,requestedCount);
  current=0;
  points=0;
  hideAll();
  document.getElementById("quiz").classList.remove("hidden");
- document.getElementById("examLabel").textContent=level+" CSE Practice Reviewer";
+ const subjectLabel=subject==="all"?"All Subjects":document.querySelector('#subject option:checked').textContent;
+ document.getElementById("examLabel").textContent=level+" • "+subjectLabel+" • "+difficulty+" • "+requestedCount+" Questions";
  showQuestion();
 }
 
