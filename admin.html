@@ -111,6 +111,13 @@ footer{text-align:center;padding:22px;color:#718096;font-size:12px}
    <option value="clerical">Clerical Ability</option>
   </select>
 
+  <label>Difficulty</label>
+  <select id="difficulty">
+   <option value="Easy">Easy</option>
+   <option value="Medium" selected>Medium</option>
+   <option value="Hard">Hard</option>
+  </select>
+
   <label>Question</label>
   <textarea id="question" placeholder="Enter your examination question..."></textarea>
 
@@ -163,6 +170,14 @@ footer{text-align:center;padding:22px;color:#718096;font-size:12px}
   <option value="clerical">Clerical Ability</option>
   </select>
 
+  <label>Filter Difficulty</label>
+  <select id="filterDifficulty" onchange="renderQuestions()">
+   <option value="all">All Difficulties</option>
+   <option value="Easy">Easy</option>
+   <option value="Medium">Medium</option>
+   <option value="Hard">Hard</option>
+  </select>
+
   <input id="search" placeholder="Search questions..." oninput="renderQuestions()">
 
   <div id="questionList"></div>
@@ -172,7 +187,7 @@ footer{text-align:center;padding:22px;color:#718096;font-size:12px}
   <h2>📥 Bulk Import Questions</h2>
   <p class="hint">
    Paste a JSON array of questions below. Each question needs
-   level, subject, q, a, correct and explanation fields.
+   level, subject, difficulty, q, a, correct and explanation fields. Older imports without difficulty are saved as Medium.
    Correct answer uses 0 for A, 1 for B, 2 for C and 3 for D.
   </p>
 
@@ -215,7 +230,7 @@ let questions = loadQuestions();
 function loadQuestions(){
  try{
   const saved=localStorage.getItem(STORAGE_KEY);
-  return saved ? JSON.parse(saved) : starterQuestions;
+  return saved ? JSON.parse(saved).map(q=>({...q,difficulty:["Easy","Medium","Hard"].includes(q.difficulty)?q.difficulty:"Medium"})) : starterQuestions;
  }catch(e){
   return starterQuestions;
  }
@@ -246,6 +261,7 @@ function clearForm(){
  ["editId","question","a","b","c","d","explanation"].forEach(id=>{
   document.getElementById(id).value="";
  });
+ document.getElementById("difficulty").value="Medium";
  document.getElementById("level").value="Professional";
  document.getElementById("subject").value="verbal";
  document.getElementById("correct").value="0";
@@ -266,6 +282,7 @@ function saveQuestion(){
   id:editId || "q-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),
   level:document.getElementById("level").value,
   subject:document.getElementById("subject").value,
+  difficulty:document.getElementById("difficulty").value,
   q:q,
   a:a,
   correct:Number(document.getElementById("correct").value),
@@ -291,6 +308,7 @@ function editQuestion(id){
  document.getElementById("editId").value=item.id;
  document.getElementById("level").value=item.level;
  document.getElementById("subject").value=item.subject;
+ document.getElementById("difficulty").value=item.difficulty||"Medium";
  document.getElementById("question").value=item.q;
 
  ["a","b","c","d"].forEach((key,i)=>{
@@ -312,12 +330,14 @@ function deleteQuestion(id){
 function renderQuestions(){
  const level=document.getElementById("filterLevel").value;
  const subject=document.getElementById("filterSubject").value;
+ const difficulty=document.getElementById("filterDifficulty").value;
  const search=document.getElementById("search").value.toLowerCase();
 
  const list=document.getElementById("questionList");
  const filtered=questions.filter(q=>
   (level==="all" || q.level===level) &&
   (subject==="all" || q.subject===subject) &&
+  (difficulty==="all" || (q.difficulty||"Medium")===difficulty) &&
   q.q.toLowerCase().includes(search)
  );
 
@@ -337,7 +357,7 @@ function renderQuestions(){
 
   const tags=document.createElement("div");
   tags.className="tag";
-  tags.textContent=q.level+" | "+q.subject;
+  tags.textContent=q.level+" | "+q.subject+" | "+(q.difficulty||"Medium");
 
   const answer=document.createElement("p");
   answer.className="hint";
@@ -362,6 +382,7 @@ function validateQuestion(q){
  return q &&
   ["Professional","Subprofessional"].includes(q.level) &&
   ["verbal","numerical","analytical","general","clerical"].includes(q.subject) &&
+  (q.difficulty===undefined || ["Easy","Medium","Hard"].includes(q.difficulty)) &&
   typeof q.q==="string" && q.q.trim() &&
   Array.isArray(q.a) && q.a.length===4 &&
   q.a.every(x=>typeof x==="string" && x.trim()) &&
@@ -377,6 +398,7 @@ function importQuestions(){
 
   const incoming=data.map((q,i)=>({
    ...q,
+   difficulty:q.difficulty||"Medium",
    id:"import-"+Date.now()+"-"+i+"-"+Math.random().toString(36).slice(2,6)
   }));
 
@@ -436,7 +458,7 @@ renderQuestions();
   };
   const merged=new Map();
   [...published,...questions].forEach(raw=>{
-   const item={...raw,subject:normalizeSubject(raw)};
+   const item={...raw,subject:normalizeSubject(raw),difficulty:["Easy","Medium","Hard"].includes(raw.difficulty)?raw.difficulty:"Medium"};
    if(!validateQuestion(item)) return;
    const key=[item.level,item.subject,item.q.trim().toLowerCase()].join("|");
    merged.set(key,item); // Locally edited version wins when the question text matches.
