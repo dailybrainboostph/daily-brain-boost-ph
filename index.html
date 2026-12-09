@@ -803,6 +803,14 @@ footer {
 [hidden] {
   display: none !important;
 }
+
+/* PASSWORD SHOW / HIDE CONTROL */
+.password-field-wrap{position:relative;width:100%;margin:10px 0}
+#accountCard .password-field-wrap input{margin:0;padding-right:54px}
+#accountCard .password-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:42px;min-width:42px;height:40px;min-height:40px;padding:8px;margin:0;background:transparent!important;color:#52647d;border:0;box-shadow:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#accountCard .password-toggle:hover{transform:translateY(-50%);filter:none;background:#edf4fc!important}
+.password-toggle .eye-icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
 </style>
 
  
@@ -865,12 +873,17 @@ footer {
       autocomplete="email"
     >
 
-    <input
-      type="password"
-      id="studentPassword"
-      placeholder="Password (at least 6 characters)"
-      autocomplete="current-password"
-    >
+    <div class="password-field-wrap">
+      <input
+        type="password"
+        id="studentPassword"
+        placeholder="Password (at least 6 characters)"
+        autocomplete="current-password"
+      >
+      <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password" aria-pressed="false" title="Show password">
+        <svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
 
     <div class="account-actions">
       <button id="registerBtn" type="button">Register</button>
@@ -1106,13 +1119,10 @@ footer {
   <label>Practice Reviewer Subject</label>
   <select id="subject">
     <option value="all">All Subjects</option>
-    <option value="english">English</option>
-    <option value="math">Numerical Ability</option>
-    <option value="logic">Analytical Ability</option>
-    <option value="general">General Information</option>
     <option value="verbal">Verbal Ability</option>
     <option value="numerical">Numerical Ability</option>
     <option value="analytical">Analytical Ability</option>
+    <option value="general">General Information</option>
     <option value="clerical">Clerical Ability</option>
   </select>
 
@@ -1282,6 +1292,22 @@ let mockTimer=null;
 let mockFinished=false;
 let mockStartedAt=null;
 let mockElapsed=0;
+
+// Show or hide the password so users can verify what they typed.
+const passwordInput=document.getElementById("studentPassword");
+const passwordToggle=document.getElementById("togglePassword");
+if(passwordInput && passwordToggle){
+ passwordToggle.addEventListener("click",()=>{
+  const shouldShow=passwordInput.type==="password";
+  passwordInput.type=shouldShow?"text":"password";
+  passwordToggle.setAttribute("aria-label",shouldShow?"Hide password":"Show password");
+  passwordToggle.setAttribute("title",shouldShow?"Hide password":"Show password");
+  passwordToggle.setAttribute("aria-pressed",String(shouldShow));
+  passwordToggle.innerHTML=shouldShow
+   ? '<svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.3 0 2.5-.3 3.5-.7"/></svg>'
+   : '<svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+ });
+}
 
 function shuffle(array){
  const copy=[...array];
