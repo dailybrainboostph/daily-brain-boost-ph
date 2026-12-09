@@ -104,14 +104,11 @@ footer{text-align:center;padding:22px;color:#718096;font-size:12px}
 
   <label>Subject</label>
   <select id="subject">
-<option value="verbal">Verbal Ability</option>
-  <option value="numerical">Numerical Ability</option>
-  <option value="analytical">Analytical Ability</option>
-  <option value="general">General Information</option>
-  <option value="clerical">Clerical Ability</option>
-  <option value="english">English (Legacy)</option>
-  <option value="math">Math (Legacy)</option>
-  <option value="logic">Logic (Legacy)</option>
+   <option value="verbal">Verbal Ability</option>
+   <option value="numerical">Numerical Ability</option>
+   <option value="analytical">Analytical Ability</option>
+   <option value="general">General Information</option>
+   <option value="clerical">Clerical Ability</option>
   </select>
 
   <label>Question</label>
@@ -164,9 +161,6 @@ footer{text-align:center;padding:22px;color:#718096;font-size:12px}
   <option value="analytical">Analytical Ability</option>
   <option value="general">General Information</option>
   <option value="clerical">Clerical Ability</option>
-  <option value="english">English (Legacy)</option>
-  <option value="math">Math (Legacy)</option>
-  <option value="logic">Logic (Legacy)</option>
   </select>
 
   <input id="search" placeholder="Search questions..." oninput="renderQuestions()">
@@ -183,7 +177,7 @@ footer{text-align:center;padding:22px;color:#718096;font-size:12px}
   </p>
 
   <textarea id="bulk" style="min-height:170px"
-   placeholder='[{"level":"Professional","subject":"english","q":"Sample question?","a":["Option A","Option B","Option C","Option D"],"correct":0,"explanation":"Explanation here."}]'></textarea>
+   placeholder='[{"level":"Professional","subject":"verbal","q":"Sample question?","a":["Option A","Option B","Option C","Option D"],"correct":0,"explanation":"Explanation here."}]'></textarea>
 
   <div class="actions">
    <button onclick="importQuestions()">IMPORT QUESTIONS</button>
@@ -214,64 +208,7 @@ footer{text-align:center;padding:22px;color:#718096;font-size:12px}
 <script>
 const STORAGE_KEY = "dbb_admin_questions_v1";
 
-const starterQuestions = [
- {
-  id:"seed-1",level:"Professional",subject:"english",
-  q:"Choose the grammatically correct sentence.",
-  a:["She don't like coffee.","She doesn't like coffee.","She doesn't likes coffee.","She not like coffee."],
-  correct:1,
-  explanation:"Use doesn't with the base form of the verb."
- },
- {
-  id:"seed-2",level:"Professional",subject:"english",
-  q:"What is the synonym of ABUNDANT?",
-  a:["Scarce","Limited","Plentiful","Empty"],
-  correct:2,
-  explanation:"Abundant means existing in large quantities."
- },
- {
-  id:"seed-3",level:"Professional",subject:"math",
-  q:"What is 25% of 800?",
-  a:["100","150","200","250"],
-  correct:2,
-  explanation:"800 multiplied by 0.25 equals 200."
- },
- {
-  id:"seed-4",level:"Professional",subject:"math",
-  q:"A worker earns ₱500 per day. How much will the worker earn in 12 days?",
-  a:["₱5,000","₱5,500","₱6,000","₱6,500"],
-  correct:2,
-  explanation:"₱500 multiplied by 12 equals ₱6,000."
- },
- {
-  id:"seed-5",level:"Professional",subject:"logic",
-  q:"Find the next number: 2, 4, 8, 16, __.",
-  a:["20","24","30","32"],
-  correct:3,
-  explanation:"Each number is multiplied by 2."
- },
- {
-  id:"seed-6",level:"Professional",subject:"logic",
-  q:"Which does not belong to the group?",
-  a:["Apple","Mango","Banana","Carrot"],
-  correct:3,
-  explanation:"Carrot is a vegetable; the others are fruits."
- },
- {
-  id:"seed-7",level:"Professional",subject:"general",
-  q:"What is the supreme law of the Philippines?",
-  a:["Civil Code","1987 Constitution","Labor Code","Penal Code"],
-  correct:1,
-  explanation:"The 1987 Philippine Constitution is the supreme law."
- },
- {
-  id:"seed-8",level:"Professional",subject:"general",
-  q:"How many branches of government does the Philippines have?",
-  a:["Two","Three","Four","Five"],
-  correct:1,
-  explanation:"The three branches are Executive, Legislative and Judicial."
- }
-];
+const starterQuestions = [];
 
 let questions = loadQuestions();
 
@@ -310,7 +247,7 @@ function clearForm(){
   document.getElementById(id).value="";
  });
  document.getElementById("level").value="Professional";
- document.getElementById("subject").value="english";
+ document.getElementById("subject").value="verbal";
  document.getElementById("correct").value="0";
 }
 
@@ -424,8 +361,7 @@ function renderQuestions(){
 function validateQuestion(q){
  return q &&
   ["Professional","Subprofessional"].includes(q.level) &&
-  ["verbal","numerical","analytical","general","clerical",
-   "english","math","logic"].includes(q.subject) &&
+  ["verbal","numerical","analytical","general","clerical"].includes(q.subject) &&
   typeof q.q==="string" && q.q.trim() &&
   Array.isArray(q.a) && q.a.length===4 &&
   q.a.every(x=>typeof x==="string" && x.trim()) &&
@@ -483,7 +419,34 @@ function deleteAll(){
 
 updateStats();
 renderQuestions();
+
+// Load the published question bank and merge any locally saved admin edits/additions.
+(async function loadPublishedQuestionBank(){
+ try{
+  const response=await fetch("./questions.json?v="+Date.now());
+  if(!response.ok) return;
+  const published=await response.json();
+  if(!Array.isArray(published)) return;
+
+  const normalizeSubject=item=>{
+   if(item.subject==="math") return "numerical";
+   if(item.subject==="logic") return "analytical";
+   if(item.subject==="english") return item.q && item.q.includes("Ecological Solid Waste") ? "general" : "verbal";
+   return item.subject;
+  };
+  const merged=new Map();
+  [...published,...questions].forEach(raw=>{
+   const item={...raw,subject:normalizeSubject(raw)};
+   if(!validateQuestion(item)) return;
+   const key=[item.level,item.subject,item.q.trim().toLowerCase()].join("|");
+   merged.set(key,item); // Locally edited version wins when the question text matches.
+  });
+  questions=[...merged.values()];
+  persist();
+ }catch(error){
+  console.warn("Could not load published question bank.",error);
+ }
+})();
 </script>
 </body>
 </html>
-
